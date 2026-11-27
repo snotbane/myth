@@ -1,13 +1,13 @@
 ## Simple class for a [Node] that can be enabled and disabled, and caches its [member parent].
-@icon("res://addons/myth/script/component/Component.svg")
+@icon("res://addons/myth/_base/icon/Component.svg")
 class_name Component
 extends Node
 
 ## Emits when [member enabled] changes.
 signal enabled_changed
 
-## Emits when the parent is ready (or when the parent changes).
-signal parent_ready
+## Emits when the parent is changed or when the parent becomes ready.
+signal parent_changed
 
 @onready
 var _process_mode_onready: ProcessMode = process_mode
@@ -74,7 +74,7 @@ func ensure_parent_ready():
 	if is_parent_ready():
 		return
 
-	await parent_ready
+	await parent_changed
 
 
 ## This method is called when the [Component] enters the tree and [member parent] is assigned. [member parent] is not null, but it may not be ready. See [member _parent_ready].
@@ -88,7 +88,7 @@ func _parent_ready() -> void: pass
 
 
 func __on_parent_ready() -> void:
-	parent_ready.emit()
+	parent_changed.emit()
 	_parent_ready()
 
 

@@ -63,7 +63,6 @@ collide_with_areas = true
 
 [node name="interactor" type="Node" parent="collision_shape_3d/camera_3d/interaction_cast_3d" unique_id=1625716540]
 script = ExtResource("4_7hs6g")
-metadata/_custom_type_script = "uid://c5h7mlwpnpyjm"
 
 [node name="input_interact" type="Node" parent="collision_shape_3d/camera_3d/interaction_cast_3d/interactor" unique_id=1434308157]
 script = ExtResource("4_m7ei3")
@@ -93,6 +92,7 @@ script = ExtResource("2_rco5e")
 yaw_node = NodePath("../../..")
 mouse_enabled = true
 mouse_sensitivity_setting = &"look_mouse"
+mouse_scalar = Vector2(5, 5)
 metadata/_custom_type_script = "uid://d201t4jfiho2x"
 
 [node name="flashlight_3d" type="SpotLight3D" parent="collision_shape_3d/camera_3d" unique_id=581965166]

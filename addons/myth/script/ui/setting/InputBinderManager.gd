@@ -26,7 +26,7 @@ func add_member(binder: InputBinder) -> void:
 	if members.has(binder):
 		return
 
-	parent_ready.connect(binder._initialize_conflicts, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+	parent_changed.connect(binder._initialize_conflicts, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	binder.action_data_changed.connect(input_bindings_changed.emit)
 
 	var section := find_section(binder)

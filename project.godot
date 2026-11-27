@@ -14,7 +14,7 @@ config/name="Myth"
 config/tags=PackedStringArray("plugin")
 run/main_scene="uid://bguh2b4spvwp3"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://ba0bv6xuey8bo"
+config/icon="uid://btm20lbkn2xu8"
 
 [audio]
 
@@ -22,7 +22,7 @@ buses/default_bus_layout="uid://bcqh7hsfew7e2"
 
 [autoload]
 
-myth="*uid://b887s2xasmaur"
+MythAutoload="*uid://dn781oclq7umf"
 
 [display]
 
@@ -38,7 +38,7 @@ naming/script_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/myth/script/base/plugin.cfg")
+enabled=PackedStringArray("res://addons/myth/_base/plugin.cfg")
 
 [file_customization]
 

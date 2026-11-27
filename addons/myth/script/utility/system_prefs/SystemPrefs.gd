@@ -302,22 +302,34 @@ var sensitivities: Dictionary:
 		emit_changed()
 signal sensitivities_changed
 
-func get_sensitivity_1d(key: StringName) -> float:
-	return sensitivities.get(key, 1.0)
+static func get_sensitivity_1d(key: StringName) -> float:
+	if inst == null:
+		return 1.0
 
-func get_sensitivity_2d(key: StringName) -> Vector2:
-	var result = sensitivities.get(key, Vector2.ONE)
+	return inst.sensitivities.get(key, 1.0)
+
+static func get_sensitivity_2d(key: StringName) -> Vector2:
+	if inst == null:
+		return Vector2.ONE
+
+	var result = inst.sensitivities.get(key, Vector2.ONE)
 	if result is float:
 		result = Vector2.ONE * result
 	return result
 
-func get_sensitivity_3d(key: StringName) -> Vector3:
-	var result = sensitivities.get(key, Vector3.ONE)
+static func get_sensitivity_3d(key: StringName) -> Vector3:
+	if inst == null:
+		return Vector3.ONE
+
+	var result = inst.sensitivities.get(key, Vector3.ONE)
 	if result is float:
 		result = Vector3.ONE * result
 	return result
 
-func set_sensitivity(key: StringName, value: Variant) -> void:
+static func set_sensitivity(key: StringName, value: Variant) -> void:
+	if inst == null:
+		return
+
 	if value is int:
 		value = float(value)
 	elif value is Vector2i:
@@ -330,7 +342,7 @@ func set_sensitivity(key: StringName, value: Variant) -> void:
 		"Sensitivity value '%s' must be a float, Vector2, or Vector3." % key
 	)
 
-	sensitivities[key] = value
+	inst.sensitivities[key] = value
 
 func set_sensitivity_inverted_1d(key: StringName, inverted: bool) -> void:
 	set_sensitivity_sign(key, -1.0 if inverted else +1.0)

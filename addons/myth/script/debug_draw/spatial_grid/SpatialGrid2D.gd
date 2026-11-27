@@ -78,7 +78,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
-		var editor_viewport_2d: Viewport = Myth.editor_interface_safe.get_editor_viewport_2d()
+		var editor_viewport_2d: Viewport = Myth.get_editor_interface_safe().get_editor_viewport_2d()
 
 		var editor_global_transform_2d := editor_viewport_2d.global_canvas_transform
 		editor_global_transform_2d.origin /= -editor_global_transform_2d.get_scale()

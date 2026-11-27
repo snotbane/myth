@@ -49,8 +49,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		editor_camera_3d = Myth.editor_interface_safe.get_editor_viewport_3d().get_camera_3d()
-		editor_viewport_2d = Myth.editor_interface_safe.get_editor_viewport_2d()
+		editor_camera_3d = Myth.get_editor_interface_safe().get_editor_viewport_3d().get_camera_3d()
+		editor_viewport_2d = Myth.get_editor_interface_safe().get_editor_viewport_2d()
 
 	elif enabled and affect_enabled and OS.has_feature("editor_runtime"):
 		_activate.call_deferred()

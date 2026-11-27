@@ -1,11 +1,14 @@
-## The main autoload node for the Myth plugin. Also contains a library of static helper functions.
-@tool
-@icon("res://addons/myth/script/Myth.svg")
+@icon("res://addons/myth/_base/icon/Myth_16.svg")
 class_name Myth
 extends Node
 
 const Terminal := preload("res://addons/myth/script/terminal/MythTerminal.gd")
-const WindowModeHandler := preload("res://addons/myth/script/utility/window_mode/WindowModeHandler.gd")
+
+static var __editor_interface_safe: Object
+
+## Export-safe reference to the [EditorInterface]. This will only be valid in the editor, but it won't generate errors in an exported build.
+static func get_editor_interface_safe() -> Object:
+	return __editor_interface_safe
 
 #region Static Utilities
 
@@ -443,26 +446,3 @@ static func get_global_quaternion(node: Node3D) -> Quaternion:
 
 static func set_global_quaternion(node: Node3D, quat: Quaternion) -> void:
 	node.global_basis = Basis(quat).scaled(node.global_basis.get_scale())
-
-
-#endregion
-
-#endregion
-
-
-static var inst: Myth
-
-## Template-safe reference to the [EditorInterface]. This will only be valid in the editor, but it won't generate errors in an exported build.
-static var editor_interface_safe: Object
-
-func _init() -> void:
-	inst = self
-
-
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
-
-	var mouse_component : MouseComponent = find_child("mouse_component")
-	mouse_component.mouse_mode = MouseComponent.DEFAULT_MOUSE_MODE
-	# mouse_component._became_current()

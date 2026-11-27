@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Myth.is_gui_focused(self): return
+	# if Myth.is_gui_focused(self): return
 
 	var move_basis := (
 		Basis.looking_at(-global_basis.z.slide(parent.global_basis.y).normalized(), parent.global_basis.y)

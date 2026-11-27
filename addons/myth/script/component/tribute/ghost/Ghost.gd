@@ -15,12 +15,12 @@ static var autoload_inst: Ghost:
 
 
 static func _static_init() -> void:
-	var command_ghost := Myth.Terminal.add_command([ "ghost", "noclip" ], (func() -> void:
-		var current_ghost: Ghost = Ghost.get_current(&"Ghost")
-		if current_ghost:
-			current_ghost.toggle_ghost()
-	))
-	command_ghost.description = "Enters ghost mode."
+	# var command_ghost := Myth.Terminal.add_command([ "ghost", "noclip" ], (func() -> void:
+	# 	var current_ghost: Ghost = Ghost.get_current(&"Ghost")
+	# 	if current_ghost:
+	# 		current_ghost.toggle_ghost()
+	# ))
+	# command_ghost.description = "Enters ghost mode."
 
 
 	var default_event := InputEventKey.new()
@@ -40,7 +40,7 @@ static func get_axis(key_negative: Key, key_positive: Key, joy_axis: JoyAxis, jo
 	if absf(joy) > joy_deadzone:
 		result += joy
 
-	result = Myth.range_clampf(result, Vector2(-1.0, 1.0))
+	# result = Myth.range_clampf(result, Vector2(-1.0, 1.0))
 	return result
 
 

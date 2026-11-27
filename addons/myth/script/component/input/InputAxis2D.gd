@@ -65,7 +65,7 @@ var mouse_sensitivity_setting: StringName
 
 
 func get_mouse_sensitivity() -> Vector2:
-	return SystemPrefs.inst.get_sensitivity_2d(mouse_sensitivity_setting)
+	return SystemPrefs.get_sensitivity_2d(mouse_sensitivity_setting)
 
 
 ## Higher values make [member desired_input] output higher values.

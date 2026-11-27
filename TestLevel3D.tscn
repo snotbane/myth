@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://bguh2b4spvwp3"]
 
-[ext_resource type="Script" uid="uid://doxqkyqy42b34" path="res://addons/myth/script/component/misc/EditorCameraManifest.gd" id="1_3g03d"]
-[ext_resource type="Script" uid="uid://2riw1kg25qqm" path="res://addons/myth/script/component/tribute/ghost/Ghost.gd" id="2_oh6ef"]
 [ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/script/component/tribute/mouse/MouseComponent.gd" id="6_2p1cj"]
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/script/component/interact/Interactable.gd" id="7_oh6ef"]
 [ext_resource type="PackedScene" uid="uid://bsatk3j4yolu5" path="res://addons/myth/template/FirstPersonCharacter3D.tscn" id="8_3g03d"]
 [ext_resource type="Script" uid="uid://01i7mp0ow5tg" path="res://addons/myth/script/debug_draw/spatial_grid/SpatialGrid3D.gd" id="8_f4dnm"]
-[ext_resource type="PackedScene" uid="uid://cxvn6vulols8q" path="res://GameMenu.tscn" id="9_2656r"]
 [ext_resource type="PhysicsMaterial" uid="uid://dbu72c81eqmdu" path="res://asset/physics_material/concrete.tres" id="9_oh6ef"]
 [ext_resource type="PhysicsMaterial" uid="uid://d05qcy0mlmnkd" path="res://asset/physics_material/tile.tres" id="10_2656r"]
 
@@ -84,20 +81,8 @@ points = PackedVector3Array(-1, 4, 4, -1, 4, -4, -1, -4, 4, 1, -4, 4, 1, -4, -4,
 
 [node name="test_level_3d" type="Node3D" unique_id=1999000337]
 
-[node name="game_menu" parent="." unique_id=345207210 instance=ExtResource("9_2656r")]
-
-[node name="editor_camera_manifest" type="Node" parent="." unique_id=2108431072]
-script = ExtResource("1_3g03d")
-editor_global_transform_3d = Transform3D(0.7414152, -0.23113827, 0.629983, 0, 0.9388067, 0.34444448, -0.67104656, -0.25537637, 0.6960456, 4.5135064, 7.23794, 5.2941723)
-editor_global_transform_2d = Transform2D(1, 0, 0, 1, 1, 1)
-metadata/_custom_type_script = "uid://doxqkyqy42b34"
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1463623584]
 environment = SubResource("Environment_kuyva")
-
-[node name="ghost" type="Node" parent="." unique_id=2080043990]
-script = ExtResource("2_oh6ef")
-metadata/_custom_type_script = "uid://2riw1kg25qqm"
 
 [node name="node_3d" type="Node3D" parent="." unique_id=1726620687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15779561, 0, 0)
