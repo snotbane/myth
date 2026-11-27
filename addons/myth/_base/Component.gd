@@ -1,5 +1,5 @@
 ## Simple class for a [Node] that can be enabled and disabled, and caches its [member parent].
-@icon("res://addons/myth/_base/icon/Component.svg")
+@icon("res://addons/myth/_base/Component.svg")
 class_name Component
 extends Node
 

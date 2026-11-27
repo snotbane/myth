@@ -1,5 +1,5 @@
 ## Provides methods for awaiting multiple callables and/or signals.
-@icon("res://addons/myth/_base/icon/Async.svg")
+@icon("res://addons/myth/_base/Async.svg")
 @tool
 class_name Async
 

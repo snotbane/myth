@@ -90,5 +90,5 @@ func _process(delta: float) -> void:
 	if mesh_instance is Node3D:
 		if Engine.is_editor_hint():
 			mesh_instance.global_position = Myth.get_editor_interface_safe().get_editor_viewport_3d().get_camera_3d().global_position
-		else:
+		elif get_viewport().get_camera_3d():
 			mesh_instance.global_position = get_viewport().get_camera_3d().global_position

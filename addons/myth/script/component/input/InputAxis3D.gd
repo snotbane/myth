@@ -129,7 +129,7 @@ func _component_input(event: InputEvent) -> bool:
 		or event.is_action(input_forward)
 		or event.is_action(input_back)
 	):
-		var vector := Vector3(
+		var action_vector := Vector3(
 			Input.get_axis(
 				input_left,
 				input_right,
@@ -143,12 +143,17 @@ func _component_input(event: InputEvent) -> bool:
 				input_back,
 			),
 		)
-		vector = _process_auto(vector)
+		action_vector = _process_auto(action_vector)
 		if constrained:
-			vector = vector.limit_length()
+			action_vector = action_vector.limit_length()
 
-		desired_input.emit(vector * scalar)
+		desired_input.emit(action_vector * scalar)
 
 		return true
 
 	return false
+
+
+func _window_focus_lost() -> void:
+	# action_vector = Vector3.ZERO
+	desired_input.emit(Vector3.ZERO)

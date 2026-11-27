@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bguh2b4spvwp3"]
 
-[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/script/component/tribute/mouse/MouseComponent.gd" id="6_2p1cj"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="6_2p1cj"]
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/script/component/interact/Interactable.gd" id="7_oh6ef"]
 [ext_resource type="PackedScene" uid="uid://bsatk3j4yolu5" path="res://addons/myth/template/FirstPersonCharacter3D.tscn" id="8_3g03d"]
 [ext_resource type="Script" uid="uid://01i7mp0ow5tg" path="res://addons/myth/script/debug_draw/spatial_grid/SpatialGrid3D.gd" id="8_f4dnm"]
-[ext_resource type="PhysicsMaterial" uid="uid://dbu72c81eqmdu" path="res://asset/physics_material/concrete.tres" id="9_oh6ef"]
-[ext_resource type="PhysicsMaterial" uid="uid://d05qcy0mlmnkd" path="res://asset/physics_material/tile.tres" id="10_2656r"]
+[ext_resource type="PhysicsMaterial" uid="uid://dbu72c81eqmdu" path="res://addons/myth/_asset/pm/concrete.tres" id="9_oh6ef"]
+[ext_resource type="PhysicsMaterial" uid="uid://d05qcy0mlmnkd" path="res://addons/myth/_asset/pm/tile.tres" id="10_2656r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a4doo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -95,7 +95,6 @@ light_energy = 0.025
 [node name="mouse_component" type="Node" parent="node_3d" unique_id=1832117440]
 script = ExtResource("6_2p1cj")
 mouse_mode = 2
-metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
 [node name="node_3d_2" type="Node3D" parent="." unique_id=1054162263]
 script = SubResource("GDScript_igc1g")
@@ -106,7 +105,6 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="mouse_component" type="Node" parent="node_3d_2" unique_id=2092497097]
 script = ExtResource("6_2p1cj")
 mouse_mode = 2
-metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
 [node name="spatial_grid_3d" type="VisualInstance3D" parent="." unique_id=139476643]
 unique_name_in_owner = false

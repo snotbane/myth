@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bq5wi33k36gl2"]
+
+[ext_resource type="Script" uid="uid://dx2kfjbx2ok67" path="res://addons/myth/script/component/input/InputAxis3D.gd" id="1_d8ob3"]
+[ext_resource type="Script" uid="uid://d201t4jfiho2x" path="res://addons/myth/script/component/input/InputAxis2DForCamera3D.gd" id="1_n14pc"]
+[ext_resource type="Script" uid="uid://dglb7yo6x0g5f" path="res://addons/myth/Astral/Ghost3D.gd" id="1_w0p5d"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="3_6kj6d"]
+[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/script/component/input/InputAction.gd" id="3_w0p5d"]
+
+[node name="ghost_3d" type="Camera3D" unique_id=1274817076]
+script = ExtResource("1_w0p5d")
+
+[node name="move" type="Node" parent="." unique_id=326581150]
+script = ExtResource("1_d8ob3")
+input_left = &"move_left"
+input_right = &"move_right"
+input_down = &"crouch"
+input_up = &"jump"
+input_forward = &"move_forward"
+input_back = &"move_back"
+constrained = false
+metadata/_custom_type_script = "uid://dx2kfjbx2ok67"
+
+[node name="look" type="Node" parent="." unique_id=886964193]
+script = ExtResource("1_n14pc")
+scalar = 5.0
+mouse_enabled = true
+metadata/_custom_type_script = "uid://d201t4jfiho2x"
+
+[node name="sprint" type="Node" parent="." unique_id=1175185113]
+script = ExtResource("3_w0p5d")
+action = &"sprint"
+metadata/_custom_type_script = "uid://bolu65ie3sr1h"
+
+[node name="mouse_component" type="Node" parent="." unique_id=607842357]
+script = ExtResource("3_6kj6d")
+mouse_mode = 2
+metadata/_custom_type_script = "uid://byafjekbp4kd6"
+
+[connection signal="desired_input" from="move" to="." method="_on_move_desired_input"]
+[connection signal="changed" from="sprint" to="." method="_on_sprint_changed"]

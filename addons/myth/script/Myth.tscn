@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b887s2xasmaur"]
 
-[ext_resource type="Script" path="res://addons/myth/script/Myth.gd" id="1_sywwk"]
+[ext_resource type="Script" uid="uid://dn781oclq7umf" path="res://addons/myth/_base/Myth.gd" id="1_sywwk"]
 [ext_resource type="Script" uid="uid://cseudttyodlc5" path="res://addons/myth/script/utility/window_mode/WindowModeHandler.gd" id="2_1jjw0"]
-[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/script/component/tribute/mouse/MouseComponent.gd" id="3_gere0"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="3_gere0"]
 [ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/script/component/input/InputAction.gd" id="3_rp1xm"]
 [ext_resource type="Script" uid="uid://btbbh7mripihc" path="res://addons/myth/script/component/feature/FeatureDependency.gd" id="4_1jjw0"]
 [ext_resource type="Script" uid="uid://bp2dwa0a4vw8n" path="res://addons/myth/script/component/input/WindowInputAction.gd" id="5_rp1xm"]
-[ext_resource type="PackedScene" uid="uid://47dn4a4hikmq" path="res://addons/myth/script/terminal/MythTerminal.tscn" id="6_emwu5"]
-[ext_resource type="Script" uid="uid://2riw1kg25qqm" path="res://addons/myth/script/component/tribute/ghost/Ghost.gd" id="8_emwu5"]
+[ext_resource type="PackedScene" uid="uid://47dn4a4hikmq" path="res://addons/myth/Terminal/Terminal.tscn" id="6_emwu5"]
+[ext_resource type="Script" uid="uid://2riw1kg25qqm" path="res://addons/myth/Astral/AstralProjection.gd" id="8_emwu5"]
 [ext_resource type="Script" uid="uid://64pab4lqwg15" path="res://addons/myth/script/component/misc/Global.gd" id="9_gokw1"]
 
 [sub_resource type="GDScript" id="GDScript_t3340"]
@@ -25,7 +25,6 @@ func _ready() -> void:
 
 [node name="myth" type="Node" unique_id=2010653603]
 script = ExtResource("1_sywwk")
-metadata/_custom_type_script = "uid://bioqc2ddk1cvg"
 
 [node name="system_prefs" type="Node" parent="." unique_id=381609887]
 

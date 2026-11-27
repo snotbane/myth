@@ -1,8 +1,9 @@
-@icon("res://addons/myth/_base/icon/Myth_16.svg")
+@icon("res://addons/myth/_base/Myth.svg")
 class_name Myth
 extends Node
 
-const Terminal := preload("res://addons/myth/script/terminal/MythTerminal.gd")
+const AstralProjection := preload("res://addons/myth/Astral/AstralProjection.gd")
+const Terminal := preload("res://addons/myth/Terminal/Terminal.gd")
 
 static var __editor_interface_safe: Object
 
@@ -140,6 +141,16 @@ static func is_path_inside(query: String, dir: String) -> bool:
 
 	return false
 
+
+## Loads a path from [ProjectSettings] as a [Resource].
+static func load_project_setting(setting: String, fallback_path: String = "") -> Resource:
+	var path := ProjectSettings.get_setting(setting)
+	if path == null:
+		path = fallback_path
+
+	return load(path) if ResourceLoader.exists(path) else null
+
+
 #endregion
 
 #endregion
@@ -185,6 +196,19 @@ static func find_ancestor_sibling_of_type(node: Node, type: String, include_inte
 
 		var sibling := find_sibling_of_type(node, type, include_internal)
 		if sibling: return sibling
+
+		node = node.get_parent()
+
+	return null
+
+
+## Searches up the parental hierarchy until it finds a [Node] belonging to the specified [member group].
+static func find_ancestor_in_group(node: Node, group: StringName) -> Node:
+	node = node.get_parent()
+
+	while node != null:
+		if node.is_in_group(group):
+			return node
 
 		node = node.get_parent()
 

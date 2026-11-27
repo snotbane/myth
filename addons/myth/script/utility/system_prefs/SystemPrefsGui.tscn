@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsk25gt166keh" path="res://addons/myth/script/ui/setting/Setting.gd" id="1_30kxb"]
 [ext_resource type="Theme" uid="uid://bc3ed0744j0gx" path="res://new_theme.tres" id="1_higry"]
-[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/script/component/tribute/mouse/MouseComponent.gd" id="2_wxvyr"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="2_wxvyr"]
 [ext_resource type="Script" uid="uid://d4lpd1pg6y8s2" path="res://addons/myth/script/component/feature/ProjectSettingDependency.gd" id="4_higry"]
 [ext_resource type="Script" uid="uid://ddoexiyfx5ulf" path="res://addons/myth/script/ui/setting/SensitivityBinder.gd" id="5_2ym4p"]
 [ext_resource type="Script" uid="uid://cyxultqo4g2yi" path="res://addons/myth/script/ui/setting/InputBinderManager.gd" id="6_2ym4p"]

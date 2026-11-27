@@ -222,3 +222,7 @@ func _component_input(event: InputEvent) -> bool:
 		return true
 
 	return false
+
+
+func _window_focus_lost() -> void:
+	action_vector = Vector2.ZERO

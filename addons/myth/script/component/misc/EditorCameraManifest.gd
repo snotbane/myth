@@ -4,10 +4,10 @@
 class_name EditorCameraManifest
 extends Component
 
-@export_group("Create Ghost", "ghost_")
+@export_group("Create MythAstral", "ghost_")
 
 
-## If enabled, start in Debug Ghost mode.
+## If enabled, start in Debug MythAstral mode.
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "")
 var ghost_enabled: bool = false
 

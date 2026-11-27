@@ -50,3 +50,19 @@ func _input(event: InputEvent) -> void:
 		return
 
 	component_input(event)
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			_window_focus_gained()
+
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			_window_focus_lost()
+
+
+func _window_focus_gained() -> void:
+	pass
+
+func _window_focus_lost() -> void:
+	pass

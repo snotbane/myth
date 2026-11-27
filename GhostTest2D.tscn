@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://doxqkyqy42b34" path="res://addons/myth/script/component/misc/EditorCameraManifest.gd" id="1_f73rt"]
 [ext_resource type="Texture2D" uid="uid://ba0bv6xuey8bo" path="res://addons/myth/asset/icons/icon.svg" id="2_iduty"]
 [ext_resource type="Script" uid="uid://bwkdfln3bmpoi" path="res://addons/myth/script/debug_draw/spatial_grid/SpatialGrid2D.gd" id="3_tlrtn"]
-[ext_resource type="Script" uid="uid://2riw1kg25qqm" path="res://addons/myth/script/component/tribute/ghost/Ghost.gd" id="4_1gpda"]
+[ext_resource type="Script" uid="uid://2riw1kg25qqm" path="res://addons/myth/Astral/AstralProjection.gd" id="4_1gpda"]
 
 [node name="ghost_test_2d" type="Node2D" unique_id=1490697779]
 
