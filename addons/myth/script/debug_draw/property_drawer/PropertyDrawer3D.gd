@@ -10,7 +10,7 @@ const SCENE_LINE : PackedScene = preload("res://addons/myth/script/debug_draw/pr
 const SCENE_POINT : PackedScene = preload("res://addons/myth/script/debug_draw/property_drawer/scene/VisualPoint3D.tscn")
 const SCENE_SPIKE : PackedScene = preload("res://addons/myth/script/debug_draw/property_drawer/scene/VisualSpike3D.tscn")
 
-const FONT_SYSTEM_MONO: Font = preload("res://addons/myth/asset/font/myth_mono_system_font.tres")
+const FONT_SYSTEM_MONO: Font = preload("res://addons/myth/_asset/font/myth_mono_system_font.tres")
 
 
 static func get_visual_shape_scene(idx: int) -> PackedScene:

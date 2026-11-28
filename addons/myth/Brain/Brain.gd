@@ -1,5 +1,5 @@
 ## Generic decision making/navigation helper node. Should be the child of a [NavigationAgent3D] or [NavigationAgent2D] if available, but can be the direct child of a [Node3D] or [Node2D] (simple movement only). Use the signal [member desired_move] to implement custom navigation movement.
-@icon("res://addons/myth/script/component/brain/Brain.svg")
+@icon("res://addons/myth/Brain/Brain.svg")
 class_name Brain
 extends Component
 

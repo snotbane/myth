@@ -1,7 +1,7 @@
 [gd_resource type="PhysicsMaterial" script_class="CharacterBasedPhysicsMaterial" format=3 uid="uid://d1uglp3gj81m"]
 
 [ext_resource type="AudioStream" uid="uid://cajg8foswqfw" path="res://addons/myth/_asset/sfx/footstep/hl2_grass.tres" id="1_2tgkq"]
-[ext_resource type="Script" uid="uid://bb21ro56415ni" path="res://addons/myth/Input/Character/CharacterBasedPhysicsMaterial.gd" id="2_ll5el"]
+[ext_resource type="Script" uid="uid://bb21ro56415ni" path="res://addons/myth/Character/CharacterBasedPhysicsMaterial.gd" id="2_ll5el"]
 
 [resource]
 rough = true

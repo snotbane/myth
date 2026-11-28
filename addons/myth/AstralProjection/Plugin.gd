@@ -5,36 +5,46 @@ func _enable_plugin() -> void:
 	add_autoload_singleton("myth_astral_projection", "res://addons/myth/AstralProjection/AstralProjection.gd")
 
 	add_global_group(
-		Myth.AstralProjection.GROUP,
+		Myth.AstralProjection.GROUP_BODY,
+		"When an astral projection is exited, the previously active camera will look for its first ancestor belonging to this group, and teleport it the projection's position. Generally, any/all character bodies should belong to this group.")
+
+	add_global_group(
+		Myth.AstralProjection.GROUP_ROOT,
 		"When an astral projection is requested, the active camera will look for its first ancestor belonging to this group to attach the astral projection to. Typically used for gigantic moving scenes, e.g. vehicles.")
 
 
 func _disable_plugin() -> void:
 	remove_autoload_singleton("myth_astral_projection")
 
-	set_project_setting("myth/astral/_plugin_enabled", false)
+	set_project_setting("myth/astral_projection/_plugin_enabled", false)
 
 	remove_project_input(Myth.AstralProjection.INPUT_TOGGLE)
 
-	remove_global_group(Myth.AstralProjection.GROUP)
+	remove_global_group(Myth.AstralProjection.GROUP_ROOT)
 
 
 func _enter_tree() -> void:
 	add_project_setting(
-		"myth/astral/_plugin_enabled",
+		"myth/astral_projection/_plugin_enabled",
 		TYPE_BOOL,
 		false,
 	)
-	set_project_setting("myth/astral/_plugin_enabled", true)
+	set_project_setting("myth/astral_projection/_plugin_enabled", true)
 
 	add_project_setting(
-		"myth/astral/release_enabled",
+		"myth/astral_projection/release_enabled",
 		TYPE_BOOL,
 		false,
 	)
 
 	add_project_setting(
-		"myth/astral/2d_scene",
+		"myth/astral_projection/duplicate_camera_tree",
+		TYPE_BOOL,
+		false,
+	)
+
+	add_project_setting(
+		"myth/astral_projection/2d_scene",
 		TYPE_STRING,
 		"res://addons/myth/AstralProjection/Ghost2D.tscn",
 		PROPERTY_HINT_FILE,
@@ -42,7 +52,7 @@ func _enter_tree() -> void:
 	)
 
 	add_project_setting(
-		"myth/astral/3d_scene",
+		"myth/astral_projection/3d_scene",
 		TYPE_STRING,
 		"res://addons/myth/AstralProjection/Ghost3D.tscn",
 		PROPERTY_HINT_FILE,

@@ -5,7 +5,7 @@ extends Camera2D
 # const HANDLED_KEYS := [
 # 	KEY_A, KEY_D, KEY_S, KEY_W, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_SHIFT
 # ]
-# const LIGHT_TEXTURE := preload("res://addons/myth/asset/texture/RadialGradientTexture2D.res")
+# const LIGHT_TEXTURE := preload("res://addons/myth/_asset/texture/RadialGradientTexture2D.res")
 
 
 # var move_speed: float:

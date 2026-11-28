@@ -1,18 +1,24 @@
 @icon("res://addons/myth/AstralProjection/AstralProjection.svg")
 extends Component
 
-const GROUP := "astral_projection_root"
+const GROUP_ROOT := "astral_projection_root"
+const GROUP_BODY := "astral_projection_body"
+
 const INPUT_TOGGLE := "_myth_astral_toggle"
 
 
+const SFX_TOGGLE_ON: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_success.ogg")
+
+
+
 static var PLUGIN_ENABLED : bool :
-	get: return ProjectSettings.get_setting("myth/astral/_plugin_enabled", false)
+	get: return ProjectSettings.get_setting("myth/astral_projection/_plugin_enabled", false)
 
 static var RELEASE_ENABLED : bool :
-	get: return ProjectSettings.get_setting("myth/astral/release_enabled", false)
+	get: return ProjectSettings.get_setting("myth/astral_projection/release_enabled", false)
 
-static var INDEPENDENT: bool:
-	get: return false
+static var DUPLICATE_CAMERA_TREE: bool:
+	get: return ProjectSettings.get_setting("myth/astral_projection/duplicate_camera_tree", false)
 
 
 static var SCENE_2D: PackedScene
@@ -20,9 +26,9 @@ static var SCENE_2D: PackedScene
 static var SCENE_3D: PackedScene
 
 static func _static_init() -> void:
-	SCENE_2D = Myth.load_project_setting("myth/astral/2d_scene", "res://addons/myth/AstralProjection/Ghost2D.tscn")
+	SCENE_2D = Myth.load_project_setting("myth/astral_projection/2d_scene", "res://addons/myth/AstralProjection/Ghost2D.tscn")
 
-	SCENE_3D = Myth.load_project_setting("myth/astral/3d_scene", "res://addons/myth/AstralProjection/Ghost3D.tscn")
+	SCENE_3D = Myth.load_project_setting("myth/astral_projection/3d_scene", "res://addons/myth/AstralProjection/Ghost3D.tscn")
 
 
 var asp_toggle: AudioStreamPlayer
@@ -36,7 +42,7 @@ func _init() -> void:
 		# command_astral.description = "Creates an astral projection to view the world from a debug flying camera."
 
 		asp_toggle = AudioStreamPlayer.new()
-		asp_toggle.stream = preload("res://addons/myth/_asset/sfx/system/hl2_success.ogg")
+		asp_toggle.stream = SFX_TOGGLE_ON
 		add_child(asp_toggle)
 	else:
 		queue_free()
@@ -44,15 +50,26 @@ func _init() -> void:
 
 static var current_projection: Node
 static var current_camera: Node
-static var previous_camera_transform
 static var previous_camera: Node
-static var previous_camera_parent: Node
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if current_projection:
+		if event.is_action_pressed("ui_cancel"):
+			toggle_projection()
+			get_viewport().set_input_as_handled()
+			return
+
+		if event.is_action_pressed("ui_accept"):
+			teleport_body_to_projection()
+			toggle_projection()
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed(INPUT_TOGGLE):
 		toggle_projection()
 		get_viewport().set_input_as_handled()
+		return
 
 
 func toggle_projection() -> void:
@@ -60,6 +77,7 @@ func toggle_projection() -> void:
 		destroy_projection()
 	else:
 		create_projection()
+
 
 func create_projection() -> void:
 	if current_projection:
@@ -73,9 +91,7 @@ func create_projection() -> void:
 			previous_camera = null
 			return
 
-	previous_camera_parent = previous_camera.get_parent()
-
-	var root: Node = Myth.find_ancestor_in_group(previous_camera, GROUP)
+	var root: Node = Myth.find_ancestor_in_group(previous_camera, GROUP_ROOT)
 	if root == null:
 		root = get_tree().root
 
@@ -84,30 +100,34 @@ func create_projection() -> void:
 	root.add_child(current_projection)
 	current_projection.global_position = previous_camera.global_position
 
-	if INDEPENDENT:
-		current_camera = previous_camera.duplicate(DUPLICATE_DEFAULT & ~DUPLICATE_SIGNALS)
+	current_camera = previous_camera.duplicate()
+	if not DUPLICATE_CAMERA_TREE:
 		Myth.clear_children(current_camera)
-		current_projection.add_child(current_camera)
-		current_camera.make_current()
-	else:
-		current_camera = previous_camera
-		previous_camera_transform = current_camera.global_transform
 
-		current_projection.global_position = current_camera.global_position
-		current_camera.reparent(current_projection)
-		current_camera.position = Vector2.ZERO if current_camera is Node2D else Vector3.ZERO
+	current_projection.add_child(current_camera)
+	current_camera.make_current()
+
+	current_projection.global_transform = previous_camera.global_transform
+	current_camera.transform = Transform2D.IDENTITY if current_camera is Node2D else Transform3D.IDENTITY
 
 	asp_toggle.play()
 
 
-
 func destroy_projection() -> void:
-	if INDEPENDENT:
-		previous_camera.make_current()
-	else:
-		current_camera.reparent(previous_camera_parent)
-		current_camera.global_transform = previous_camera_transform
-
+	previous_camera.make_current()
 
 	current_projection.queue_free()
 	current_projection = null
+
+
+func teleport_body_to_projection() -> void:
+	var body: Node = Myth.find_ancestor_in_group(previous_camera, GROUP_BODY)
+	if body == null:
+		print("Attempted to teleport body to astral projection, but no body was found.")
+		return
+
+	## Apply camera/body rotation
+	##
+
+	## Apply body position
+	body.global_position = current_camera.global_position - body.to_local(previous_camera.global_position)

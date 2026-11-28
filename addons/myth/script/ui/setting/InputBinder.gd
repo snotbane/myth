@@ -13,8 +13,8 @@ enum {
 	EVENT_BUTTON_REMAP,
 }
 
-const ADD_ICON := preload("res://addons/myth/asset/icons/Add.svg")
-const PHYSICAL_ICON := preload("res://addons/myth/asset/icons/InputPhysical.svg")
+const ADD_ICON := preload("res://addons/myth/_asset/icon/Add.svg")
+const PHYSICAL_ICON := preload("res://addons/myth/_asset/icon/InputPhysical.svg")
 
 const EventButton := preload("res://addons/myth/script/ui/setting/InputBinderEventButton.gd")
 

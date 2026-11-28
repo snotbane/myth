@@ -24,6 +24,7 @@ metadata/_custom_type_script = "uid://dx2kfjbx2ok67"
 script = ExtResource("1_n14pc")
 scalar = 5.0
 mouse_enabled = true
+mouse_scalar = Vector2(5, 5)
 metadata/_custom_type_script = "uid://d201t4jfiho2x"
 
 [node name="sprint" type="Node" parent="." unique_id=1175185113]

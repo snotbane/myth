@@ -98,6 +98,20 @@ func _validate_actions() -> bool:
 	return validate_action_name(action)
 
 
+func _window_focus_lost() -> void:
+	if not is_pressed_desired:
+		return
+
+	match actuate_mode:
+		Actuation.HOLD:
+			is_pressed_desired = false
+
+		Actuation.AUTO when toggle_auto_timer.is_stopped():
+			is_pressed_desired = false
+			_actuate_sequence = 0
+
+
+
 func _component_input(event: InputEvent) -> bool:
 	if event.is_action(action) and not event.is_echo():
 		_actuate_method.call(event)

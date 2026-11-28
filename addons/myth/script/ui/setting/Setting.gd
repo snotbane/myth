@@ -22,9 +22,9 @@ func _init() -> void:
 
 	reset_button = TextureButton.new()
 	reset_button.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
-	reset_button.texture_normal = preload("res://addons/myth/asset/icons/Reset.svg")
-	reset_button.texture_hover = preload("res://addons/myth/asset/icons/ResetHover.svg")
-	reset_button.texture_disabled = preload("res://addons/myth/asset/icons/ResetDisabled.svg")
+	reset_button.texture_normal = preload("res://addons/myth/_asset/icon/Reset.svg")
+	reset_button.texture_hover = preload("res://addons/myth/_asset/icon/ResetHover.svg")
+	reset_button.texture_disabled = preload("res://addons/myth/_asset/icon/ResetDisabled.svg")
 	reset_button.add_theme_icon_override("disabled_icon", Texture2D.new())
 	add_child(reset_button, false, INTERNAL_MODE_BACK)
 

@@ -68,7 +68,7 @@ var escape_inputs: Array[InputEvent] = [
 @export
 var unbound_icon: Texture2D = null
 @export
-var unknown_icon: Texture2D = preload("res://addons/myth/asset/icons/InputEvent.svg")
+var unknown_icon: Texture2D = preload("res://addons/myth/_asset/icon/InputEvent.svg")
 @export
 var rebind_icon: Texture2D = null
 @export
@@ -96,7 +96,7 @@ var overlap_tooltip_text: String = "Shares a binding with:"
 
 
 @export
-var joypad_button_icon_type: Texture2D = preload("res://addons/myth/asset/icons/InputEventJoypadMotion.svg")
+var joypad_button_icon_type: Texture2D = preload("res://addons/myth/_asset/icon/InputEventJoypadMotion.svg")
 @export
 var joypad_button_icons: Dictionary[StringName, Array] = {}
 @export
@@ -196,7 +196,7 @@ var joypad_button_labels: Dictionary[StringName, PackedStringArray] = {
 }
 
 @export
-var joypad_motion_icon_type: Texture2D = preload("res://addons/myth/asset/icons/InputEventJoypadMotion.svg")
+var joypad_motion_icon_type: Texture2D = preload("res://addons/myth/_asset/icon/InputEventJoypadMotion.svg")
 @export
 var joypad_motion_icons: Dictionary[StringName, Array] = {}
 @export
@@ -228,7 +228,7 @@ var joypad_motion_labels: Dictionary[StringName, PackedStringArray] = {
 }
 
 @export
-var key_icon_type: Texture2D = preload("res://addons/myth/asset/icons/InputEventKey.svg")
+var key_icon_type: Texture2D = preload("res://addons/myth/_asset/icon/InputEventKey.svg")
 @export
 var key_icons: Dictionary[StringName, Array] = {}
 @export
@@ -236,7 +236,7 @@ var key_labels: Dictionary[StringName, PackedStringArray] = {}
 
 
 @export
-var mouse_button_icon_type: Texture2D = preload("res://addons/myth/asset/icons/InputEventMouse.svg")
+var mouse_button_icon_type: Texture2D = preload("res://addons/myth/_asset/icon/InputEventMouse.svg")
 @export
 var mouse_button_icons: Dictionary[StringName, Array] = {}
 @export
@@ -256,7 +256,7 @@ var mouse_button_labels: Dictionary[StringName, PackedStringArray] = {
 }
 
 @export
-var mouse_motion_icon_type: Texture2D = preload("res://addons/myth/asset/icons/InputEventMouse.svg")
+var mouse_motion_icon_type: Texture2D = preload("res://addons/myth/_asset/icon/InputEventMouse.svg")
 @export
 var mouse_motion_icon: Texture2D = null
 @export

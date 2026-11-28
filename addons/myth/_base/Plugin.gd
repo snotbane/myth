@@ -70,8 +70,6 @@ static func add_global_group(__name__: String, __description__: String = "") -> 
 	if not __name__.begins_with("global_group/"):
 		__name__ = "global_group/" + __name__
 
-	print(ProjectSettings.get_setting(__name__))
-
 	if ProjectSettings.has_setting(__name__):
 		return
 

@@ -1,9 +1,9 @@
 @tool
 extends Button
 
-const ICON_ERROR := preload("res://addons/myth/asset/icons/AlertError.svg")
-const ICON_INFO := preload("res://addons/myth/asset/icons/AlertInfo.svg")
-const ICON_WARNING := preload("res://addons/myth/asset/icons/AlertWarning.svg")
+const ICON_ERROR := preload("res://addons/myth/_asset/icon/AlertError.svg")
+const ICON_INFO := preload("res://addons/myth/_asset/icon/AlertInfo.svg")
+const ICON_WARNING := preload("res://addons/myth/_asset/icon/AlertWarning.svg")
 
 signal changed
 
