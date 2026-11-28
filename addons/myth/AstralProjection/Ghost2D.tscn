@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://iqkxal7hyptk"]
+
+[ext_resource type="Script" uid="uid://c0kd3qhylrb13" path="res://addons/myth/Input/InputAxis2D.gd" id="1_egw7d"]
+[ext_resource type="Script" uid="uid://b2pxnrag7a70e" path="res://addons/myth/Input/InputAxis1D.gd" id="2_8i1ml"]
+[ext_resource type="Texture2D" uid="uid://dmvr6q3b4jmav" path="res://addons/myth/_asset/tex/RadialGradientTexture2D.res" id="3_8i1ml"]
+
+[node name="ghost_2d" type="Camera2D" unique_id=1832349673]
+
+[node name="point_light_2d" type="PointLight2D" parent="." unique_id=1228003301]
+texture = ExtResource("3_8i1ml")
+texture_scale = 4.0
+
+[node name="move" type="Node" parent="." unique_id=248094886]
+script = ExtResource("1_egw7d")
+metadata/_custom_type_script = "uid://c0kd3qhylrb13"
+
+[node name="turn" type="Node" parent="." unique_id=1913870505]
+script = ExtResource("2_8i1ml")
+scalar = 5.0
+mouse_enabled = true
+metadata/_custom_type_script = "uid://b2pxnrag7a70e"

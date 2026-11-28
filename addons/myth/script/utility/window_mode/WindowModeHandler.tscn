@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4w87ucqjaruy"]
 
-[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/script/component/input/InputAction.gd" id="1_7uhf1"]
+[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="1_7uhf1"]
 [ext_resource type="Script" uid="uid://cseudttyodlc5" path="res://addons/myth/script/utility/window_mode/WindowModeHandler.gd" id="1_cubbg"]
 
 [node name="window_mode_handler" type="Node" unique_id=806217653]

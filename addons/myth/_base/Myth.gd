@@ -2,7 +2,7 @@
 class_name Myth
 extends Node
 
-const AstralProjection := preload("res://addons/myth/Astral/AstralProjection.gd")
+const AstralProjection := preload("res://addons/myth/AstralProjection/AstralProjection.gd")
 const Terminal := preload("res://addons/myth/Terminal/Terminal.gd")
 
 static var __editor_interface_safe: Object

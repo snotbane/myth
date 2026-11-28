@@ -1,3 +1,4 @@
+@icon("res://addons/myth/_base/Plugin.svg")
 @tool
 class_name MythPlugin
 extends EditorPlugin
