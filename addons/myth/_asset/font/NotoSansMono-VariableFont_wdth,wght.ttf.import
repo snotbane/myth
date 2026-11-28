@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bjv2w8tap6dcj"
-path="res://.godot/imported/NotoSansMono-VariableFont_wdth,wght.ttf-01796a2b70dd1526a2e64d5b8576071a.fontdata"
+path="res://.godot/imported/NotoSansMono-VariableFont_wdth,wght.ttf-4ad8f858a7dfbb80b023e01660e05927.fontdata"
 
 [deps]
 
-source_file="res://addons/myth/asset/font/NotoSansMono-VariableFont_wdth,wght.ttf"
-dest_files=["res://.godot/imported/NotoSansMono-VariableFont_wdth,wght.ttf-01796a2b70dd1526a2e64d5b8576071a.fontdata"]
+source_file="res://addons/myth/_asset/font/NotoSansMono-VariableFont_wdth,wght.ttf"
+dest_files=["res://.godot/imported/NotoSansMono-VariableFont_wdth,wght.ttf-4ad8f858a7dfbb80b023e01660e05927.fontdata"]
 
 [params]
 

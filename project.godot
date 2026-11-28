@@ -47,7 +47,6 @@ enabled=PackedStringArray("res://addons/myth/Astral/plugin.cfg", "res://addons/m
 folder_colors={
 "res://addons/": "gray",
 "res://addons/myth/_asset/": "red",
-"res://addons/myth/asset/": "red",
 "res://addons/myth/script/": "blue"
 }
 

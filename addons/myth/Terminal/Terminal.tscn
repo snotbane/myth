@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpmirg5nfelx6"]
 
 [ext_resource type="Script" uid="uid://btbbh7mripihc" path="res://addons/myth/script/component/feature/FeatureDependency.gd" id="1_1knch"]
-[ext_resource type="FontFile" uid="uid://bjv2w8tap6dcj" path="res://addons/myth/asset/font/NotoSansMono-VariableFont_wdth,wght.ttf" id="1_ioy3c"]
+[ext_resource type="FontFile" uid="uid://bjv2w8tap6dcj" path="res://addons/myth/_asset/font/NotoSansMono-VariableFont_wdth,wght.ttf" id="1_ioy3c"]
 [ext_resource type="Script" uid="uid://bp2dwa0a4vw8n" path="res://addons/myth/script/component/input/WindowInputAction.gd" id="2_0g77h"]
 [ext_resource type="Script" uid="uid://bnjwjjlqy307w" path="res://addons/myth/Terminal/Terminal.gd" id="2_0q28p"]
 [ext_resource type="Script" uid="uid://bipo33hxhdkqk" path="res://addons/myth/Terminal/TerminalLineEdit.gd" id="3_ioy3c"]

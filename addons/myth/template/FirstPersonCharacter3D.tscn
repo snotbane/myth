@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://dxsq5ewbm6k7l" path="res://addons/myth/script/component/input/InputActionExplicit.gd" id="9_mxnyh"]
 [ext_resource type="AudioStream" uid="uid://by1dn48ixkvmu" path="res://addons/myth/_asset/sfx/item/hl2_flashlight.ogg" id="11_mxnyh"]
 [ext_resource type="Script" uid="uid://dktkhjmhr7pko" path="res://addons/myth/script/component/character/CharacterJumpMotion3D.gd" id="12_mxnyh"]
-[ext_resource type="Texture2D" uid="uid://bf5n3fvqrituk" path="res://addons/myth/asset/icons/Reticle.svg" id="13_7hs6g"]
+[ext_resource type="Texture2D" uid="uid://bf5n3fvqrituk" path="res://addons/myth/_asset/icons/Reticle.svg" id="13_7hs6g"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_igc1g"]
 
