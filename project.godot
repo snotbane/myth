@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://bcqh7hsfew7e2"
 
 myth_terminal="*res://addons/myth/Terminal/Terminal.tscn"
 myth_astral_projection="*uid://2riw1kg25qqm"
+myth_base="*uid://dn781oclq7umf"
 
 [display]
 
@@ -45,8 +46,7 @@ enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res:
 
 folder_colors={
 "res://addons/": "gray",
-"res://addons/myth/_asset/": "red",
-"res://addons/myth/script/": "blue"
+"res://addons/myth/_asset/": "red"
 }
 
 [global_group]
@@ -135,9 +135,9 @@ _myth_astral_toggle={
 
 input/binder/allow_add_and_remove_events=true
 ghost/_plugin_enabled=true
-mouse/_plugin_enabled=true
 astral_projection/_plugin_enabled=true
 astral_projection/duplicate_camera_tree=true
+mouse/_plugin_enabled=true
 
 [physics]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsatk3j4yolu5"]
 
 [ext_resource type="Script" uid="uid://d305bsfdv06py" path="res://addons/myth/Character/CharacterPawn3D.gd" id="1_qiuo7"]
-[ext_resource type="Script" uid="uid://tph4mneuy50c" path="res://addons/myth/script/utility/audio/KeyedAudioStreamPlayer3D.gd" id="2_c8ne1"]
+[ext_resource type="Script" uid="uid://tph4mneuy50c" path="res://addons/myth/_base/_misc/KeyedAudioStreamPlayer3D.gd" id="2_c8ne1"]
 [ext_resource type="Script" uid="uid://umtd3chqfvyo" path="res://addons/myth/Brain/Brain.gd" id="2_e6nq7"]
 [ext_resource type="Script" uid="uid://bij5krbwt3sij" path="res://addons/myth/Interaction/Interactor.gd" id="3_8lmol"]
 [ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="4_54yob"]
