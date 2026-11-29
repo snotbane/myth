@@ -4,6 +4,13 @@ extends MythPlugin
 func _enable_plugin() -> void:
 	add_autoload_singleton("myth_astral_projection", "res://addons/myth/AstralProjection/AstralProjection.gd")
 
+	var toggle_input_0 := InputEventKey.new()
+	toggle_input_0.keycode = KEY_G
+	toggle_input_0.shift_pressed = true
+	add_project_input(Myth.AstralProjection.INPUT_TOGGLE, [
+		toggle_input_0,
+	])
+
 	add_global_group(
 		Myth.AstralProjection.GROUP_BODY,
 		"When an astral projection is exited, the previously active camera will look for its first ancestor belonging to this group, and teleport it the projection's position. Generally, any/all character bodies should belong to this group.")
@@ -20,6 +27,7 @@ func _disable_plugin() -> void:
 
 	remove_project_input(Myth.AstralProjection.INPUT_TOGGLE)
 
+	remove_global_group(Myth.AstralProjection.GROUP_BODY)
 	remove_global_group(Myth.AstralProjection.GROUP_ROOT)
 
 
@@ -58,10 +66,3 @@ func _enter_tree() -> void:
 		PROPERTY_HINT_FILE,
 		"*.tscn,*.scn"
 	)
-
-	var toggle_input_0 := InputEventKey.new()
-	toggle_input_0.keycode = KEY_G
-	toggle_input_0.shift_pressed = true
-	add_project_input(Myth.AstralProjection.INPUT_TOGGLE, [
-		toggle_input_0,
-	])

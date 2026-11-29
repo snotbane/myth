@@ -8,17 +8,20 @@ const COLOR_WARNING := Color.YELLOW
 
 
 class Command \
-extends Resource:
-	@export
+extends RefCounted:
+	# @export
 	var ids: PackedStringArray
 
-	@export
+	# @export
 	var method: Callable
 
-	@export
+	# @export
 	var description: String
 
-	# @export
+	## If enabled, arguments will be automatically converted into the best available type.
+	var auto_convert_args: bool = true
+
+
 	var arg_descriptions: PackedStringArray
 
 
@@ -26,6 +29,10 @@ extends Resource:
 		ids = []
 		description = ""
 		arg_descriptions = []
+
+
+	func _to_string() -> String:
+		return ids[0]
 
 
 	func add_argument(id: String, desc: String = "", optional: bool = false) -> void:
@@ -36,9 +43,28 @@ extends Resource:
 		])
 
 
+	func convert_string_argument(arg: String) -> Variant:
+		if arg.is_valid_int():
+			return arg.to_int()
+
+		if arg.is_valid_float():
+			return arg.to_float()
+
+		if Color.html_is_valid(arg):
+			return Color.html(arg)
+
+		return arg
+
+
 	func execute(args: Array):
 		args.resize(mini(method.get_argument_count(), args.size()))
-		await method.callv(args)
+
+		if auto_convert_args:
+			for i in args.size():
+				if args[i] is String:
+					args[i] = convert_string_argument(args[i])
+
+		return await method.callv(args)
 
 
 	func get_help_long() -> String:
@@ -70,12 +96,12 @@ func _init() -> void:
 		if id:
 			var command: Command = find_command(id)
 			if command:
-				Myth.Terminal.log_quiet(command.get_help_long())
+				Myth.Terminal.log(command.get_help_long())
 			else:
 				Myth.Terminal.log_error("No such command '%s' exists." % id)
 		else:
 			for command in commands:
-				Myth.Terminal.log_quiet(command.get_help_short())
+				Myth.Terminal.log(command.get_help_short())
 	))
 	command_help.description = "Prints info about available commands in this terminal."
 	command_help.add_argument(
@@ -162,8 +188,7 @@ static func log_input(bbcode: String) -> void:
 
 
 static func log_quiet(bbcode: String) -> void:
-	Myth.Terminal.log(bbcode)
-	# log_color(bbcode, COLOR_QUIET)
+	log_color(bbcode, COLOR_QUIET)
 
 
 static func log_warning(bbcode: String) -> void:
@@ -174,6 +199,8 @@ static var execute_in_progress: bool
 
 static func execute(text: String, timeout: float = 10.0):
 	var args := text.split(" ", false)
+
+
 	if args.is_empty():
 		return
 
@@ -184,6 +211,8 @@ static func execute(text: String, timeout: float = 10.0):
 		return
 
 	args.remove_at(0)
+	print("command: ", command)
+	print("args: ", args)
 
 	var err : int = await Async.which([command.execute.bind(args), inst.get_tree().create_timer(timeout, true, false, true).timeout])
 	match err:

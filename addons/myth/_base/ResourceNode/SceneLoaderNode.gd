@@ -1,5 +1,5 @@
 ## Simple [Node] that loads a scene and can change to it.
-@icon("res://addons/myth/ResourceNode/SceneLoaderNode.svg")
+@icon("res://addons/myth/_base/ResourceNode/SceneLoaderNode.svg")
 class_name SceneLoaderNode
 extends ResourceLoaderNode
 

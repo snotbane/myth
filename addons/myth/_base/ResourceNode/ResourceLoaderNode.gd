@@ -1,5 +1,5 @@
 ## Allows you to load a [Resource] asynchronously.
-@icon("res://addons/myth/ResourceNode/ResourceLoaderNode.svg")
+@icon("res://addons/myth/_base/ResourceNode/ResourceLoaderNode.svg")
 class_name ResourceLoaderNode
 extends Node
 

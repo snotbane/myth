@@ -1,5 +1,5 @@
 ## Provides an interface to an external resource, such as a save file stored in the user data folder.
-@icon("res://addons/myth/ResourceNode/ResourceNode.svg")
+@icon("res://addons/myth/_base/ResourceNode/ResourceNode.svg")
 class_name ResourceNodeExternal
 extends ResourceNode
 

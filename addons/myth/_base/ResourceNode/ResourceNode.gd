@@ -1,6 +1,6 @@
 ## Base class for a node that loads a single [Resource] at runtime. Can be used to save and load save data, or load many assets asynchronously.
 @abstract
-@icon("res://addons/myth/ResourceNode/ResourceNodeBase.svg")
+@icon("res://addons/myth/_base/ResourceNode/ResourceNodeBase.svg")
 class_name ResourceNode
 extends Node
 

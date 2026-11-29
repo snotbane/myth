@@ -98,7 +98,7 @@ func _validate_actions() -> bool:
 	return validate_action_name(action)
 
 
-func _window_focus_lost() -> void:
+func _focus_lost() -> void:
 	if not is_pressed_desired:
 		return
 
