@@ -110,7 +110,7 @@ func create_projection() -> void:
 	if not DUPLICATE_CAMERA_TREE:
 		Myth.clear_children(current_camera)
 
-	current_projection.add_child(current_camera)
+	current_projection.add_child(current_camera, false, INTERNAL_MODE_FRONT)
 	current_camera.make_current()
 
 	current_projection.global_transform = previous_camera.global_transform
