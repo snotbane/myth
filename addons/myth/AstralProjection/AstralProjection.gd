@@ -8,7 +8,7 @@ const INPUT_TOGGLE := "_myth_astral_toggle"
 
 
 const SFX_TOGGLE_ON: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_button24.ogg")
-const SFX_TOGGLE_OFF: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_null.ogg")
+# const SFX_TOGGLE_OFF: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_null.ogg")
 
 
 
@@ -20,6 +20,9 @@ static var RELEASE_ENABLED : bool :
 
 static var DUPLICATE_CAMERA_TREE: bool:
 	get: return ProjectSettings.get_setting("myth/astral_projection/duplicate_camera_tree", false)
+
+static var TELEPORT_BY_DEFAULT: bool:
+	get: return ProjectSettings.get_setting("myth/astral_projection/teleport_by_default", true)
 
 
 static var SCENE_2D: PackedScene
@@ -57,13 +60,12 @@ static var previous_camera: Node
 func _unhandled_input(event: InputEvent) -> void:
 	if current_projection:
 		if event.is_action_pressed("ui_cancel"):
-			toggle_projection()
+			toggle_projection(false)
 			get_viewport().set_input_as_handled()
 			return
 
 		if event.is_action_pressed("ui_accept"):
-			teleport_body_to_projection()
-			toggle_projection()
+			toggle_projection(true)
 			get_viewport().set_input_as_handled()
 			return
 
@@ -73,8 +75,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 
-func toggle_projection() -> void:
+func toggle_projection(teleport: bool = TELEPORT_BY_DEFAULT) -> void:
 	if current_projection:
+		if teleport:
+			teleport_body_to_projection()
 		destroy_projection()
 	else:
 		create_projection()
@@ -106,15 +110,22 @@ func create_projection() -> void:
 	root.add_child(current_projection)
 	current_projection.global_position = previous_camera.global_position
 
-	current_camera = previous_camera.duplicate()
+	current_camera = previous_camera.duplicate(DUPLICATE_DEFAULT)
 	if not DUPLICATE_CAMERA_TREE:
 		Myth.clear_children(current_camera)
 
-	current_projection.add_child(current_camera, false, INTERNAL_MODE_FRONT)
+
+	current_projection.add_child(current_camera, false, INTERNAL_MODE_BACK)
 	current_camera.make_current()
 
-	current_projection.global_transform = previous_camera.global_transform
-	current_camera.transform = Transform2D.IDENTITY if current_camera is Node2D else Transform3D.IDENTITY
+	if previous_camera.get_parent() is SplitRotator3D and current_projection is SplitRotator3D:
+		current_projection.rotation_degrees_split = previous_camera.get_parent().rotation_degrees_split
+		current_projection.global_position = previous_camera.global_position
+		current_camera.position = Vector2.ZERO if current_camera is Node2D else Vector3.ZERO
+	else:
+		current_projection.global_transform = previous_camera.global_transform
+		current_camera.transform = Transform2D.IDENTITY if current_camera is Node2D else Transform3D.IDENTITY
+
 
 	asp_toggle.stream = SFX_TOGGLE_ON
 	asp_toggle.play()
@@ -126,8 +137,8 @@ func destroy_projection() -> void:
 	current_projection.queue_free()
 	current_projection = null
 
-	asp_toggle.stream = SFX_TOGGLE_OFF
-	asp_toggle.play()
+	# asp_toggle.stream = SFX_TOGGLE_OFF
+	# asp_toggle.play()
 
 
 func teleport_body_to_projection() -> void:
@@ -138,6 +149,10 @@ func teleport_body_to_projection() -> void:
 
 	## Apply camera/body rotation
 	##
+	if previous_camera.get_parent() is SplitRotator3D and current_projection is SplitRotator3D:
+		previous_camera.get_parent().rotation_degrees_split = current_projection.rotation_degrees_split
+	else:
+		previous_camera.global_rotation = current_camera.global_rotation
 
 	## Apply body position
 	body.global_position = current_camera.global_position - body.to_local(previous_camera.global_position)

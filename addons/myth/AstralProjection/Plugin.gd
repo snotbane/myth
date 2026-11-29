@@ -52,6 +52,12 @@ func _enter_tree() -> void:
 	)
 
 	add_project_setting(
+		"myth/astral_projection/teleport_by_default",
+		TYPE_BOOL,
+		true,
+	)
+
+	add_project_setting(
 		"myth/astral_projection/2d_scene",
 		TYPE_STRING,
 		"res://addons/myth/AstralProjection/Ghost2D.tscn",

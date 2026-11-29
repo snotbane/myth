@@ -429,6 +429,13 @@ static func xy2_to_xy3(v: Vector2, z: float = 0.0) -> Vector3:
 		z,
 	)
 
+static func xy2_to_yx3(v: Vector2, z: float = 0.0) -> Vector3:
+	return Vector3(
+		v.y,
+		v.x,
+		z,
+	)
+
 static func xy2_to_xz3(v: Vector2, y: float = 0.0) -> Vector3:
 	return Vector3(
 		v.x,
@@ -439,7 +446,13 @@ static func xy2_to_xz3(v: Vector2, y: float = 0.0) -> Vector3:
 static func xy3_to_xy2(v: Vector3) -> Vector2:
 	return Vector2(
 		v.x,
-		v.y
+		v.y,
+	)
+
+static func yx3_to_xy2(v: Vector3) -> Vector2:
+	return Vector2(
+		v.y,
+		v.x,
 	)
 
 static func xz3_to_xy2(v: Vector3) -> Vector2:

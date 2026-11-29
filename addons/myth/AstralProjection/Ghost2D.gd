@@ -1,5 +1,5 @@
 @icon("res://addons/myth/AstralProjection/Ghost2D.svg")
-extends Camera2D
+extends Node2D
 
 # const MULTIPLIER_2D := 100.0
 # const HANDLED_KEYS := [

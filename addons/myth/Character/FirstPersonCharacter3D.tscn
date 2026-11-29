@@ -7,9 +7,9 @@
 [ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="4_54yob"]
 [ext_resource type="AudioStream" uid="uid://dpcfuvol6ujkw" path="res://addons/myth/_asset/sfx/footstep/hl2_concrete.tres" id="4_c2rql"]
 [ext_resource type="AudioStream" uid="uid://cgg08yvpjs5ow" path="res://addons/myth/_asset/sfx/system/hl2_deny.ogg" id="5_a2nla"]
+[ext_resource type="Script" uid="uid://cib1csnjbwu7w" path="res://addons/myth/Character/SplitRotator3D.gd" id="5_y65cx"]
 [ext_resource type="AudioStream" uid="uid://bvcw28bj2d7l3" path="res://addons/myth/_asset/sfx/system/hl2_interact.ogg" id="6_lnf8w"]
 [ext_resource type="Script" uid="uid://b8dtylr7phwi3" path="res://addons/myth/Input/ReticleProjector3D.gd" id="7_n4kgg"]
-[ext_resource type="Script" uid="uid://d201t4jfiho2x" path="res://addons/myth/Input/InputAxis2DForCamera3D.gd" id="8_e6nq7"]
 [ext_resource type="Texture2D" uid="uid://btfj011afs3yi" path="res://addons/myth/_asset/tex/flashlight_filter.png" id="9_xnxoo"]
 [ext_resource type="Script" uid="uid://dxsq5ewbm6k7l" path="res://addons/myth/Input/InputActionExplicit.gd" id="10_c2rql"]
 [ext_resource type="AudioStream" uid="uid://by1dn48ixkvmu" path="res://addons/myth/_asset/sfx/item/hl2_flashlight.ogg" id="11_8mjq5"]
@@ -69,17 +69,22 @@ fallbacks = Dictionary[StringName, AudioStream]({
 })
 metadata/_custom_type_script = "uid://tph4mneuy50c"
 
-[node name="camera_3d" type="Camera3D" parent="." unique_id=763949336]
+[node name="camera_root" type="Node3D" parent="." unique_id=10293239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("5_y65cx")
+yaw_node_path = NodePath("..")
+metadata/_custom_type_script = "uid://cib1csnjbwu7w"
 
-[node name="interaction_cast_3d" type="RayCast3D" parent="camera_3d" unique_id=2087460924]
+[node name="camera_3d" type="Camera3D" parent="camera_root" unique_id=1629526877]
+
+[node name="interaction_cast_3d" type="RayCast3D" parent="camera_root/camera_3d" unique_id=2087460924]
 target_position = Vector3(0, 0, -2)
 collide_with_areas = true
 
-[node name="interactor" type="Node" parent="camera_3d/interaction_cast_3d" unique_id=1625716540]
+[node name="interactor" type="Node" parent="camera_root/camera_3d/interaction_cast_3d" unique_id=1625716540]
 script = ExtResource("3_8lmol")
 
-[node name="input_interact" type="Node" parent="camera_3d/interaction_cast_3d/interactor" unique_id=1434308157]
+[node name="input_interact" type="Node" parent="camera_root/camera_3d/interaction_cast_3d/interactor" unique_id=1434308157]
 script = ExtResource("4_54yob")
 action = &"interact"
 press_enabled = true
@@ -87,30 +92,22 @@ press_condition = NodePath("..:is_focused")
 press_continuity = 1
 metadata/_custom_type_script = "uid://bolu65ie3sr1h"
 
-[node name="interaction_failure" type="AudioStreamPlayer" parent="camera_3d/interaction_cast_3d/interactor/input_interact" unique_id=1445749515]
+[node name="interaction_failure" type="AudioStreamPlayer" parent="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact" unique_id=1445749515]
 stream = ExtResource("5_a2nla")
 volume_db = -8.0
 
-[node name="interaction_success" type="AudioStreamPlayer" parent="camera_3d/interaction_cast_3d/interactor/input_interact" unique_id=956115339]
+[node name="interaction_success" type="AudioStreamPlayer" parent="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact" unique_id=956115339]
 stream = ExtResource("6_lnf8w")
 volume_db = -8.0
 
-[node name="reticle_projector_3d" type="Node" parent="camera_3d/interaction_cast_3d" unique_id=1866080721 node_paths=PackedStringArray("source_control", "source_camera", "target_cast")]
+[node name="reticle_projector_3d" type="Node" parent="camera_root/camera_3d/interaction_cast_3d" unique_id=1866080721 node_paths=PackedStringArray("source_control", "source_camera", "target_cast")]
 script = ExtResource("7_n4kgg")
-source_control = NodePath("../../../hud/reticle")
+source_control = NodePath("../../../../hud/reticle")
 source_camera = NodePath("../..")
 target_cast = NodePath("..")
 metadata/_custom_type_script = "uid://b8dtylr7phwi3"
 
-[node name="input_axis_2d_for_camera_3d" type="Node" parent="camera_3d" unique_id=97796458]
-script = ExtResource("8_e6nq7")
-yaw_node = NodePath("../..")
-mouse_enabled = true
-mouse_sensitivity_setting = &"look_mouse"
-mouse_scalar = Vector2(5, 5)
-metadata/_custom_type_script = "uid://d201t4jfiho2x"
-
-[node name="flashlight_3d" type="SpotLight3D" parent="camera_3d" unique_id=581965166]
+[node name="flashlight_3d" type="SpotLight3D" parent="camera_root/camera_3d" unique_id=581965166]
 visible = false
 light_energy = 4.0
 light_projector = ExtResource("9_xnxoo")
@@ -120,15 +117,22 @@ spot_range = 64.0
 spot_attenuation = 2.0
 spot_angle = 35.0
 
-[node name="input_flashlight_toggle" type="Node" parent="camera_3d/flashlight_3d" unique_id=2016450742]
+[node name="input_flashlight_toggle" type="Node" parent="camera_root/camera_3d/flashlight_3d" unique_id=2016450742]
 script = ExtResource("10_c2rql")
 explicit_events = Array[InputEvent]([SubResource("InputEventKey_mxnyh")])
 exact_match = false
 actuate_mode = 2
 metadata/_custom_type_script = "uid://dxsq5ewbm6k7l"
 
-[node name="audio_stream_player_3d" type="AudioStreamPlayer3D" parent="camera_3d/flashlight_3d" unique_id=1795648474]
+[node name="audio_stream_player_3d" type="AudioStreamPlayer3D" parent="camera_root/camera_3d/flashlight_3d" unique_id=1795648474]
 stream = ExtResource("11_8mjq5")
+
+[node name="input_look_2d" type="Node" parent="camera_root" unique_id=1599156755]
+script = ExtResource("14_y65cx")
+mouse_enabled = true
+mouse_sensitivity_setting = &"look_mouse"
+mouse_scalar = Vector2(5, 5)
+metadata/_custom_type_script = "uid://c0kd3qhylrb13"
 
 [node name="gravity" type="Node" parent="." unique_id=95765363]
 script = ExtResource("12_g3n6a")
@@ -221,13 +225,14 @@ script = SubResource("GDScript_j2q5q")
 
 [connection signal="became_grounded" from="." to="collision_shape_3d/footstep_audio_3d" method="play_last_key"]
 [connection signal="ground_physics_material_changed" from="." to="collision_shape_3d/footstep_audio_3d" method="set_supplier"]
-[connection signal="focus_changed" from="camera_3d/interaction_cast_3d/interactor" to="hud/reticle/interaction_label" method="_on_interaction_focus_changed"]
-[connection signal="interact_failed" from="camera_3d/interaction_cast_3d/interactor" to="camera_3d/interaction_cast_3d/interactor/input_interact/interaction_failure" method="play"]
-[connection signal="interact_started" from="camera_3d/interaction_cast_3d/interactor" to="camera_3d/interaction_cast_3d/interactor/input_interact/interaction_success" method="play"]
-[connection signal="pressed" from="camera_3d/interaction_cast_3d/interactor/input_interact" to="camera_3d/interaction_cast_3d/interactor" method="_on_input_interact_pressed"]
-[connection signal="sequence_failed" from="camera_3d/interaction_cast_3d/interactor/input_interact" to="camera_3d/interaction_cast_3d/interactor/input_interact/interaction_failure" method="play"]
-[connection signal="changed" from="camera_3d/flashlight_3d/input_flashlight_toggle" to="camera_3d/flashlight_3d" method="set_visible"]
-[connection signal="changed" from="camera_3d/flashlight_3d/input_flashlight_toggle" to="camera_3d/flashlight_3d/audio_stream_player_3d" method="play" unbinds=1]
+[connection signal="focus_changed" from="camera_root/camera_3d/interaction_cast_3d/interactor" to="hud/reticle/interaction_label" method="_on_interaction_focus_changed"]
+[connection signal="interact_failed" from="camera_root/camera_3d/interaction_cast_3d/interactor" to="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact/interaction_failure" method="play"]
+[connection signal="interact_started" from="camera_root/camera_3d/interaction_cast_3d/interactor" to="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact/interaction_success" method="play"]
+[connection signal="pressed" from="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact" to="camera_root/camera_3d/interaction_cast_3d/interactor" method="_on_input_interact_pressed"]
+[connection signal="sequence_failed" from="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact" to="camera_root/camera_3d/interaction_cast_3d/interactor/input_interact/interaction_failure" method="play"]
+[connection signal="changed" from="camera_root/camera_3d/flashlight_3d/input_flashlight_toggle" to="camera_root/camera_3d/flashlight_3d" method="set_visible"]
+[connection signal="changed" from="camera_root/camera_3d/flashlight_3d/input_flashlight_toggle" to="camera_root/camera_3d/flashlight_3d/audio_stream_player_3d" method="play" unbinds=1]
+[connection signal="desired_input" from="camera_root/input_look_2d" to="camera_root" method="_on_desired_input_2d"]
 [connection signal="footstepped" from="strafe" to="collision_shape_3d/footstep_audio_3d" method="play_key" binds= [&"audio_stream_footstep"]]
 [connection signal="desired_input" from="strafe/input_move_2d" to="strafe" method="_on_input_axis_2d_desired_input"]
 [connection signal="pressed" from="strafe/input_move_2d/input_autowalk" to="strafe/input_move_2d" method="toggle_auto_enabled"]
