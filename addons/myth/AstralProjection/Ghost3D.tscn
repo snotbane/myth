@@ -5,9 +5,57 @@
 [ext_resource type="Script" uid="uid://dglb7yo6x0g5f" path="res://addons/myth/AstralProjection/Ghost3D.gd" id="1_w0p5d"]
 [ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="3_6kj6d"]
 [ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="3_w0p5d"]
+[ext_resource type="Texture2D" uid="uid://bf5n3fvqrituk" path="res://addons/myth/_asset/icon/Reticle.svg" id="6_jm3t1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxbae"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(1, 0.33333334, 0.33333334, 1)
+border_blend = true
+corner_detail = 1
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+anti_aliasing = false
 
 [node name="ghost_3d" type="Camera3D" unique_id=1274817076]
 script = ExtResource("1_w0p5d")
+
+[node name="canvas_layer" type="CanvasLayer" parent="." unique_id=1022108242]
+layer = -1
+
+[node name="panel" type="Panel" parent="canvas_layer" unique_id=1590166361]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dxbae")
+
+[node name="texture_rect" type="TextureRect" parent="canvas_layer/panel" unique_id=1010105672]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 8.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_jm3t1")
 
 [node name="move" type="Node" parent="." unique_id=326581150]
 script = ExtResource("1_d8ob3")

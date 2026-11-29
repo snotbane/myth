@@ -7,7 +7,8 @@ const GROUP_BODY := "astral_projection_body"
 const INPUT_TOGGLE := "_myth_astral_toggle"
 
 
-const SFX_TOGGLE_ON: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_success.ogg")
+const SFX_TOGGLE_ON: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_button24.ogg")
+const SFX_TOGGLE_OFF: Resource = preload("res://addons/myth/_asset/sfx/system/hl2_null.ogg")
 
 
 
@@ -95,6 +96,11 @@ func create_projection() -> void:
 	if root == null:
 		root = get_tree().root
 
+	var body: Node = Myth.find_ancestor_in_group(previous_camera, GROUP_BODY)
+	if body:
+		for input: InputComponent in Myth.find_descendants_of_type(root, "InputComponent"):
+			input._focus_lost()
+
 	current_projection = (SCENE_2D if previous_camera is Camera2D else SCENE_3D).instantiate()
 
 	root.add_child(current_projection)
@@ -110,6 +116,7 @@ func create_projection() -> void:
 	current_projection.global_transform = previous_camera.global_transform
 	current_camera.transform = Transform2D.IDENTITY if current_camera is Node2D else Transform3D.IDENTITY
 
+	asp_toggle.stream = SFX_TOGGLE_ON
 	asp_toggle.play()
 
 
@@ -131,3 +138,7 @@ func teleport_body_to_projection() -> void:
 
 	## Apply body position
 	body.global_position = current_camera.global_position - body.to_local(previous_camera.global_position)
+
+
+	asp_toggle.stream = SFX_TOGGLE_OFF
+	asp_toggle.play()

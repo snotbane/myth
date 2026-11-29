@@ -1,14 +1,59 @@
 [gd_scene format=3 uid="uid://iqkxal7hyptk"]
 
 [ext_resource type="Script" uid="uid://c0kd3qhylrb13" path="res://addons/myth/Input/InputAxis2D.gd" id="1_egw7d"]
+[ext_resource type="Script" uid="uid://kiyks7cldjfj" path="res://addons/myth/AstralProjection/Ghost2D.gd" id="1_ouufm"]
 [ext_resource type="Script" uid="uid://b2pxnrag7a70e" path="res://addons/myth/Input/InputAxis1D.gd" id="2_8i1ml"]
-[ext_resource type="Texture2D" uid="uid://dmvr6q3b4jmav" path="res://addons/myth/_asset/tex/RadialGradientTexture2D.res" id="3_8i1ml"]
+[ext_resource type="Texture2D" uid="uid://bf5n3fvqrituk" path="res://addons/myth/_asset/icon/Reticle.svg" id="5_w0x46"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6r86"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.3882353, 0.5764706, 1, 1)
+border_blend = true
+corner_detail = 1
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+anti_aliasing = false
 
 [node name="ghost_2d" type="Camera2D" unique_id=1832349673]
+script = ExtResource("1_ouufm")
 
-[node name="point_light_2d" type="PointLight2D" parent="." unique_id=1228003301]
-texture = ExtResource("3_8i1ml")
-texture_scale = 4.0
+[node name="canvas_layer" type="CanvasLayer" parent="." unique_id=98895055]
+layer = -1
+
+[node name="panel" type="Panel" parent="canvas_layer" unique_id=164650116]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o6r86")
+
+[node name="texture_rect" type="TextureRect" parent="canvas_layer/panel" unique_id=1266141806]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_w0x46")
 
 [node name="move" type="Node" parent="." unique_id=248094886]
 script = ExtResource("1_egw7d")

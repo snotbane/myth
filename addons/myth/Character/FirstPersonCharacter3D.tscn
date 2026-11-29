@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://umtd3chqfvyo" path="res://addons/myth/Brain/Brain.gd" id="2_e6nq7"]
 [ext_resource type="Script" uid="uid://bij5krbwt3sij" path="res://addons/myth/Interaction/Interactor.gd" id="3_8lmol"]
 [ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="4_54yob"]
+[ext_resource type="AudioStream" uid="uid://dpcfuvol6ujkw" path="res://addons/myth/_asset/sfx/footstep/hl2_concrete.tres" id="4_c2rql"]
 [ext_resource type="AudioStream" uid="uid://cgg08yvpjs5ow" path="res://addons/myth/_asset/sfx/system/hl2_deny.ogg" id="5_a2nla"]
 [ext_resource type="AudioStream" uid="uid://bvcw28bj2d7l3" path="res://addons/myth/_asset/sfx/system/hl2_interact.ogg" id="6_lnf8w"]
 [ext_resource type="Script" uid="uid://b8dtylr7phwi3" path="res://addons/myth/Input/ReticleProjector3D.gd" id="7_n4kgg"]
@@ -63,6 +64,9 @@ shape = SubResource("CapsuleShape3D_igc1g")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 max_polyphony = 6
 script = ExtResource("2_c8ne1")
+fallbacks = Dictionary[StringName, AudioStream]({
+&"audio_stream_footstep": ExtResource("4_c2rql")
+})
 metadata/_custom_type_script = "uid://tph4mneuy50c"
 
 [node name="camera_3d" type="Camera3D" parent="." unique_id=763949336]

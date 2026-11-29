@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bguh2b4spvwp3"]
 
+[ext_resource type="PhysicsMaterial" uid="uid://d1uglp3gj81m" path="res://addons/myth/_asset/physmat/grass.tres" id="5_6o6xh"]
 [ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="6_2p1cj"]
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="7_oh6ef"]
 [ext_resource type="PackedScene" uid="uid://bsatk3j4yolu5" path="res://addons/myth/Character/FirstPersonCharacter3D.tscn" id="8_3g03d"]
 [ext_resource type="Script" uid="uid://01i7mp0ow5tg" path="res://addons/myth/Draw/spatial_grid/SpatialGrid3D.gd" id="8_f4dnm"]
-[ext_resource type="PhysicsMaterial" uid="uid://dbu72c81eqmdu" path="res://addons/myth/_asset/physmat/concrete.tres" id="9_oh6ef"]
 [ext_resource type="PhysicsMaterial" uid="uid://d05qcy0mlmnkd" path="res://addons/myth/_asset/physmat/tile.tres" id="10_2656r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a4doo"]
@@ -175,7 +175,7 @@ shape = SubResource("WorldBoundaryShape3D_igc1g")
 
 [node name="static_body_3d_2" type="StaticBody3D" parent="." unique_id=256269560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
-physics_material_override = ExtResource("9_oh6ef")
+physics_material_override = ExtResource("5_6o6xh")
 
 [node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_2" unique_id=567603835]
 shape = SubResource("CylinderShape3D_g5yut")
@@ -185,7 +185,7 @@ mesh = SubResource("CylinderMesh_igc1g")
 
 [node name="static_body_3d_11" type="StaticBody3D" parent="." unique_id=1751203821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -15)
-physics_material_override = ExtResource("9_oh6ef")
+physics_material_override = ExtResource("5_6o6xh")
 
 [node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_11" unique_id=1649690225]
 shape = SubResource("CylinderShape3D_g5yut")
