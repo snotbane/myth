@@ -45,7 +45,7 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	if PLUGIN_ENABLED and (RELEASE_ENABLED or OS.is_debug_build()):
-		var command_astral := Myth.Terminal.add_command([ "ghost", "noclip", "astral", "v" ], (func() -> void:
+		var command_astral := Myth.Terminal.add_command([ "noclip", "v" ], (func() -> void:
 			toggle_projection()
 		))
 		# command_astral.description = "Creates an astral projection to view the world from a debug flying camera."
@@ -69,11 +69,6 @@ static var current_projection: Node
 static var current_remote: Node
 static var current_camera: Node
 static var previous_camera: Node
-
-
-func _parent_ready() -> void:
-	parent.remove_child(self)
-	parent.add_child(self, false, INTERNAL_MODE_BACK)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -130,7 +125,7 @@ func create_projection() -> void:
 	current_holder = holder_2d if previous_camera is Node2D else holder_3d
 
 	current_remote = RemoteTransform2D.new() if previous_camera is Node2D else RemoteTransform3D.new()
-	current_remote.name = "_myth_projection_remote"
+	current_remote.name = "_astral_projection_remote"
 	current_remote.update_position = true
 	current_remote.update_rotation = true
 	current_remote.update_scale = false

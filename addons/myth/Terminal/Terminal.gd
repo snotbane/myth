@@ -199,8 +199,6 @@ static var execute_in_progress: bool
 
 static func execute(text: String, timeout: float = 10.0):
 	var args := text.split(" ", false)
-
-
 	if args.is_empty():
 		return
 
@@ -211,8 +209,6 @@ static func execute(text: String, timeout: float = 10.0):
 		return
 
 	args.remove_at(0)
-	print("command: ", command)
-	print("args: ", args)
 
 	var err : int = await Async.which([command.execute.bind(args), inst.get_tree().create_timer(timeout, true, false, true).timeout])
 	match err:

@@ -1,5 +1,5 @@
 @tool
-extends EditorPlugin
+extends MythPlugin
 
 
 func _enable_plugin() -> void:
@@ -11,10 +11,13 @@ func _disable_plugin() -> void:
 
 
 func _enter_tree() -> void:
-	# Initialization of the plugin goes here.
-	pass
+	add_project_setting(
+		"myth/terminal/_plugin_enabled",
+		TYPE_BOOL,
+		false,
+	)
+	set_project_setting("myth/terminal/_plugin_enabled", true)
 
 
 func _exit_tree() -> void:
-	# Clean-up of the plugin goes here.
-	pass
+	set_project_setting("myth/terminal/_plugin_enabled", false)

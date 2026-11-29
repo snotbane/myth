@@ -484,3 +484,25 @@ static func get_global_quaternion(node: Node3D) -> Quaternion:
 
 static func set_global_quaternion(node: Node3D, quat: Quaternion) -> void:
 	node.global_basis = Basis(quat).scaled(node.global_basis.get_scale())
+
+
+func try_reorder_autoload(autoload: String, internal_mode: InternalMode) -> void:
+	if ProjectSettings.get_setting("myth/%s/_plugin_enabled" % autoload, false):
+		var node : Node = get_node(NodePath("/root/myth_%s" % autoload))
+
+		get_parent().remove_child(node)
+		get_parent().add_child(node, false, internal_mode)
+
+
+func _ready() -> void:
+	get_parent().ready.connect(func() -> void:
+		var parent := get_parent()
+		parent.remove_child(self)
+		parent.add_child(self, false, INTERNAL_MODE_FRONT)
+
+		try_reorder_autoload("game_pauser", INTERNAL_MODE_FRONT)
+		try_reorder_autoload("window_handler", INTERNAL_MODE_FRONT)
+
+		try_reorder_autoload("astral_projection", INTERNAL_MODE_BACK)
+		try_reorder_autoload("terminal", INTERNAL_MODE_BACK)
+	)
