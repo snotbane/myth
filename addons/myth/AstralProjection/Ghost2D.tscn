@@ -25,6 +25,7 @@ expand_margin_bottom = 1.0
 anti_aliasing = false
 
 [node name="ghost_2d" type="Camera2D" unique_id=1832349673]
+process_mode = 3
 script = ExtResource("1_ouufm")
 
 [node name="canvas_layer" type="CanvasLayer" parent="." unique_id=98895055]

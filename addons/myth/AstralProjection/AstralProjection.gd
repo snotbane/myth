@@ -37,8 +37,13 @@ static func _static_init() -> void:
 
 var asp_toggle: AudioStreamPlayer
 
+var holder_2d: Node2D
+var holder_3d: Node3D
+
 
 func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 	if PLUGIN_ENABLED and (RELEASE_ENABLED or OS.is_debug_build()):
 		var command_astral := Myth.Terminal.add_command([ "ghost", "noclip", "astral", "v" ], (func() -> void:
 			toggle_projection()
@@ -48,13 +53,27 @@ func _init() -> void:
 		asp_toggle = AudioStreamPlayer.new()
 		asp_toggle.stream = SFX_TOGGLE_ON
 		add_child(asp_toggle)
+
+		holder_2d = Node2D.new()
+		add_child(holder_2d)
+
+		holder_3d = Node3D.new()
+		add_child(holder_3d)
+
 	else:
 		queue_free()
 
 
+static var current_holder: Node
 static var current_projection: Node
+static var current_remote: Node
 static var current_camera: Node
 static var previous_camera: Node
+
+
+func _parent_ready() -> void:
+	parent.remove_child(self)
+	parent.add_child(self, false, INTERNAL_MODE_BACK)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -100,6 +119,7 @@ func create_projection() -> void:
 	if root == null:
 		root = get_tree().root
 
+
 	var body: Node = Myth.find_ancestor_in_group(previous_camera, GROUP_BODY)
 	if body:
 		for input: InputComponent in Myth.find_descendants_of_type(root, "InputComponent"):
@@ -107,7 +127,18 @@ func create_projection() -> void:
 
 	current_projection = (SCENE_2D if previous_camera is Camera2D else SCENE_3D).instantiate()
 
-	root.add_child(current_projection)
+	current_holder = holder_2d if previous_camera is Node2D else holder_3d
+
+	current_remote = RemoteTransform2D.new() if previous_camera is Node2D else RemoteTransform3D.new()
+	current_remote.name = "_myth_projection_remote"
+	current_remote.update_position = true
+	current_remote.update_rotation = true
+	current_remote.update_scale = false
+	root.add_child(current_remote)
+
+	current_remote.remote_path = current_remote.get_path_to(current_holder)
+
+	current_holder.add_child(current_projection)
 	current_projection.global_position = previous_camera.global_position
 
 	current_camera = previous_camera.duplicate(DUPLICATE_DEFAULT)
@@ -133,6 +164,8 @@ func create_projection() -> void:
 
 func destroy_projection() -> void:
 	previous_camera.make_current()
+
+	current_remote.queue_free()
 
 	current_projection.queue_free()
 	current_projection = null

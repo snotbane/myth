@@ -100,11 +100,11 @@ volume_db = -8.0
 stream = ExtResource("6_lnf8w")
 volume_db = -8.0
 
-[node name="reticle_projector_3d" type="Node" parent="camera_root/camera_3d/interaction_cast_3d" unique_id=1866080721 node_paths=PackedStringArray("source_control", "source_camera", "target_cast")]
+[node name="reticle_projector_3d" type="Node" parent="camera_root/camera_3d/interaction_cast_3d" unique_id=1866080721 node_paths=PackedStringArray("source_control", "source_camera", "cast")]
 script = ExtResource("7_n4kgg")
 source_control = NodePath("../../../../hud/reticle")
 source_camera = NodePath("../..")
-target_cast = NodePath("..")
+cast = NodePath("..")
 metadata/_custom_type_script = "uid://b8dtylr7phwi3"
 
 [node name="flashlight_3d" type="SpotLight3D" parent="camera_root/camera_3d" unique_id=581965166]

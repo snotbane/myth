@@ -27,6 +27,7 @@ expand_margin_bottom = 1.0
 anti_aliasing = false
 
 [node name="ghost_3d" type="Node3D" unique_id=1804048538]
+process_mode = 3
 script = ExtResource("1_w0p5d")
 metadata/_custom_type_script = "uid://cib1csnjbwu7w"
 
@@ -84,6 +85,7 @@ metadata/_custom_type_script = "uid://bolu65ie3sr1h"
 [node name="mouse_component" type="Node" parent="." unique_id=607842357]
 script = ExtResource("3_6kj6d")
 mouse_mode = 2
+priority = 128
 metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
 [connection signal="desired_input" from="move" to="." method="_on_move_desired_input"]

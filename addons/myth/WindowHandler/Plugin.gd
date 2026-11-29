@@ -3,7 +3,7 @@ extends MythPlugin
 
 
 func _enable_plugin() -> void:
-	add_autoload_singleton("Myth_WindowHandler", "res://addons/myth/WindowHandler/WindowHandler.gd")
+	add_autoload_singleton("myth_window_handler", "res://addons/myth/WindowHandler/WindowHandler.gd")
 
 	var toggle_input_0 := InputEventKey.new()
 	toggle_input_0.keycode = KEY_F11
@@ -18,7 +18,7 @@ func _enable_plugin() -> void:
 
 
 func _disable_plugin() -> void:
-	remove_autoload_singleton("Myth_WindowHandler")
+	remove_autoload_singleton("myth_window_handler")
 
 	remove_project_input(Myth.WindowHandler.INPUT_FULLSCREEN_TOGGLE)
 

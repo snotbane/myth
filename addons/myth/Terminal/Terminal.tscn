@@ -116,5 +116,7 @@ script = ExtResource("6_5iswd")
 priority = 128
 metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
+[node name="remote_transform_2d" type="RemoteTransform2D" parent="window/myth_terminal/mouse_component" unique_id=1418423999]
+
 [connection signal="changed" from="window/input_toggle" to="window" method="set_visible"]
 [connection signal="visibility_changed" from="window/myth_terminal/margin_container/panel_container/v_box_container/line_edit" to="window/myth_terminal/margin_container/panel_container/v_box_container/line_edit" method="grab_focus"]

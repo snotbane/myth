@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bwjmwmaivef3d"]
+
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="1_cwxyf"]
+[ext_resource type="Script" uid="uid://bm6w56jagehav" path="res://addons/myth/GamePauser/GamePauser.gd" id="1_dgdnj"]
+[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="2_imssa"]
+[ext_resource type="Script" uid="uid://ywdof8ys6sia" path="res://addons/myth/GamePauser/GamePauser_AutomaticOnApplicationFocus.gd" id="4_uoxp5"]
+
+[node name="game_pauser_autoload" type="CanvasLayer" unique_id=21501912]
+process_mode = 3
+visible = false
+
+[node name="control" type="Control" parent="." unique_id=1736029603]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="color_rect" type="ColorRect" parent="control" unique_id=2120965418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.2509804)
+
+[node name="mouse_component" type="Node" parent="control" unique_id=1366889554]
+script = ExtResource("1_cwxyf")
+priority = 127
+metadata/_custom_type_script = "uid://byafjekbp4kd6"
+
+[node name="game_pauser" type="Node" parent="." unique_id=542452153]
+script = ExtResource("1_dgdnj")
+metadata/_custom_type_script = "uid://bm6w56jagehav"
+
+[node name="input_action" type="Node" parent="game_pauser" unique_id=1879305174]
+script = ExtResource("2_imssa")
+action = &"pause"
+actuate_mode = 0
+metadata/_custom_type_script = "uid://bolu65ie3sr1h"
+
+[node name="auto_pause_on_application_left" type="Node" parent="." unique_id=1696742564]
+script = ExtResource("4_uoxp5")
+metadata/_custom_type_script = "uid://cea8wy22u5a2a"
+
+[connection signal="pause_changed" from="game_pauser" to="." method="set_visible"]
+[connection signal="pressed" from="game_pauser/input_action" to="game_pauser" method="toggle_paused"]

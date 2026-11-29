@@ -22,8 +22,10 @@ buses/default_bus_layout="uid://bcqh7hsfew7e2"
 
 [autoload]
 
+myth_base="*uid://dn781oclq7umf"
 myth_terminal="*res://addons/myth/Terminal/Terminal.tscn"
-Myth_WindowHandler="*uid://cseudttyodlc5"
+myth_window_handler="*uid://cseudttyodlc5"
+myth_game_pauser="*uid://bwjmwmaivef3d"
 myth_astral_projection="*uid://2riw1kg25qqm"
 
 [display]
@@ -40,7 +42,7 @@ naming/script_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/GamePauser/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg", "res://addons/myth_::_game_pauser/plugin.cfg")
 
 [file_customization]
 
@@ -125,15 +127,22 @@ interact={
 , Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
 ]
 }
+_myth_astral_toggle={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":71,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 _myth_window_fullscreen_toggle={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194342,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 , Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"command_or_control_autoremap":true,"alt_pressed":false,"shift_pressed":true,"pressed":false,"keycode":70,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
-_myth_astral_toggle={
+pause={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":71,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194305,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":80,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

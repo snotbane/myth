@@ -35,7 +35,8 @@ func _can_be_active() -> bool:
 
 
 func _became_current() -> void:
-	if not PLUGIN_ENABLED or mouse_mode == Input.MOUSE_MODE_MAX: return
+	if not PLUGIN_ENABLED or mouse_mode == Input.MOUSE_MODE_MAX:
+		return
 
 	Input.mouse_mode = mouse_mode
 
