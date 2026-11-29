@@ -126,6 +126,9 @@ func destroy_projection() -> void:
 	current_projection.queue_free()
 	current_projection = null
 
+	asp_toggle.stream = SFX_TOGGLE_OFF
+	asp_toggle.play()
+
 
 func teleport_body_to_projection() -> void:
 	var body: Node = Myth.find_ancestor_in_group(previous_camera, GROUP_BODY)
@@ -138,7 +141,3 @@ func teleport_body_to_projection() -> void:
 
 	## Apply body position
 	body.global_position = current_camera.global_position - body.to_local(previous_camera.global_position)
-
-
-	asp_toggle.stream = SFX_TOGGLE_OFF
-	asp_toggle.play()
