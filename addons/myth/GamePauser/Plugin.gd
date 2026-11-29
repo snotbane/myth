@@ -2,6 +2,10 @@
 extends MythPlugin
 
 
+func _get_myth_plugin_id() -> String:
+	return "game_pauser"
+
+
 func _enable_plugin() -> void:
 	add_autoload_singleton("myth_game_pauser", "res://addons/myth/GamePauser/GamePauserAutoload.tscn")
 
@@ -20,13 +24,3 @@ func _enable_plugin() -> void:
 
 func _disable_plugin() -> void:
 	remove_autoload_singleton("myth_game_pauser")
-
-
-func _enter_tree() -> void:
-	# Initialization of the plugin goes here.
-	pass
-
-
-func _exit_tree() -> void:
-	# Clean-up of the plugin goes here.
-	pass

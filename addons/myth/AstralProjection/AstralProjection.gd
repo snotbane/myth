@@ -73,12 +73,12 @@ static var previous_camera: Node
 
 func _unhandled_input(event: InputEvent) -> void:
 	if current_projection:
-		if event.is_action_pressed("ui_cancel"):
+		if event.is_action_pressed("ui_cancel") and not (event is InputEventKey and event.shift_pressed):
 			toggle_projection(false)
 			get_viewport().set_input_as_handled()
 			return
 
-		if event.is_action_pressed("ui_accept"):
+		if event.is_action_pressed("ui_accept") and not (event is InputEventKey and event.shift_pressed):
 			toggle_projection(true)
 			get_viewport().set_input_as_handled()
 			return

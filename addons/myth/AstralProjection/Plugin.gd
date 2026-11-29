@@ -32,12 +32,7 @@ func _disable_plugin() -> void:
 
 
 func _enter_tree() -> void:
-	add_project_setting(
-		"myth/astral_projection/_plugin_enabled",
-		TYPE_BOOL,
-		false,
-	)
-	set_project_setting("myth/astral_projection/_plugin_enabled", true)
+	super._enter_tree()
 
 	add_project_setting(
 		"myth/astral_projection/release_enabled",

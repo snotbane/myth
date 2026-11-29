@@ -1,6 +1,9 @@
 @tool
 extends MythPlugin
 
+func _get_myth_plugin_id() -> String:
+	return "window_handler"
+
 
 func _enable_plugin() -> void:
 	add_autoload_singleton("myth_window_handler", "res://addons/myth/WindowHandler/WindowHandler.gd")

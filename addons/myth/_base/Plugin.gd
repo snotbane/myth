@@ -86,8 +86,21 @@ static func remove_global_group(__name__: String) -> void:
 	ProjectSettings.set_setting(__name__, null)
 
 
+func _get_myth_plugin_id() -> String:
+	return ""
+
+var setting_plugin_enabled : String:
+	get: return "myth/" + _get_myth_plugin_id() + "/_plugin_enabled"
 
 func _enter_tree() -> void:
+	if _get_myth_plugin_id():
+		add_project_setting(
+			setting_plugin_enabled,
+			TYPE_BOOL,
+			false,
+		)
+		set_project_setting(setting_plugin_enabled, true)
+
 	add_autoload_singleton("myth_base", "res://addons/myth/_base/Myth.gd")
 
 	Myth.__editor_interface_safe = get_editor_interface()
@@ -97,3 +110,6 @@ func _exit_tree() -> void:
 	Myth.__editor_interface_safe = null
 
 	remove_autoload_singleton("myth_base")
+
+	if _get_myth_plugin_id():
+		set_project_setting(setting_plugin_enabled, false)
