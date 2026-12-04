@@ -1,6 +1,4 @@
-extends GamePauser
-
-var already_paused: bool
+extends PauseComponent
 
 func _notification(what: int) -> void:
 	if not enabled:
@@ -8,10 +6,7 @@ func _notification(what: int) -> void:
 
 	match what:
 		NOTIFICATION_APPLICATION_FOCUS_IN:
-			if not already_paused:
-				unpause()
+			unpause()
 
 		NOTIFICATION_APPLICATION_FOCUS_OUT:
-			already_paused = paused
-			if not already_paused:
-				pause()
+			pause()

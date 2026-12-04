@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://bwjmwmaivef3d"]
 
-[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="1_cwxyf"]
-[ext_resource type="Script" uid="uid://bm6w56jagehav" path="res://addons/myth/GamePauser/GamePauser.gd" id="1_dgdnj"]
-[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="2_imssa"]
-[ext_resource type="Script" uid="uid://ywdof8ys6sia" path="res://addons/myth/GamePauser/GamePauser_AutomaticOnApplicationFocus.gd" id="4_uoxp5"]
-[ext_resource type="Texture2D" uid="uid://b1mln1n6k7kd0" path="res://addons/myth/GamePauser/GamePauser.svg" id="5_gxky4"]
+[ext_resource type="Script" uid="uid://bm6w56jagehav" path="res://addons/myth/Pause/PauseComponent.gd" id="1_dhauw"]
+[ext_resource type="Script" uid="uid://ywdof8ys6sia" path="res://addons/myth/Pause/Pause_AutoOnApplicationFocus.gd" id="2_dhauw"]
+[ext_resource type="Script" uid="uid://bolu65ie3sr1h" path="res://addons/myth/Input/InputAction.gd" id="3_wp457"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="4_uaap1"]
+[ext_resource type="Texture2D" uid="uid://b1mln1n6k7kd0" path="res://addons/myth/Pause/PauseComponent.svg" id="5_f0w0i"]
 
 [node name="game_pauser_autoload" type="Node" unique_id=542452153]
-script = ExtResource("1_dgdnj")
+script = ExtResource("1_dhauw")
 metadata/_custom_type_script = "uid://bm6w56jagehav"
 
 [node name="auto_pause_on_application_left" type="Node" parent="." unique_id=1696742564]
-script = ExtResource("4_uoxp5")
+script = ExtResource("2_dhauw")
 metadata/_custom_type_script = "uid://cea8wy22u5a2a"
 
 [node name="input_action" type="Node" parent="." unique_id=1879305174]
-script = ExtResource("2_imssa")
+script = ExtResource("3_wp457")
 action = &"pause"
 actuate_mode = 0
 metadata/_custom_type_script = "uid://bolu65ie3sr1h"
@@ -34,7 +34,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="mouse_component" type="Node" parent="canvas_layer/control" unique_id=1366889554]
-script = ExtResource("1_cwxyf")
+script = ExtResource("4_uaap1")
 priority = 127
 metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
@@ -54,7 +54,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 40)
 mouse_filter = 2
-texture = ExtResource("5_gxky4")
+texture = ExtResource("5_f0w0i")
 
 [connection signal="pause_changed" from="." to="canvas_layer" method="set_visible"]
 [connection signal="pressed" from="input_action" to="." method="toggle_paused"]

@@ -3,11 +3,11 @@ extends MythPlugin
 
 
 func _get_myth_plugin_id() -> String:
-	return "game_pauser"
+	return "pause"
 
 
 func _enable_plugin() -> void:
-	add_autoload_singleton("myth_game_pauser", "res://addons/myth/GamePauser/GamePauserAutoload.tscn")
+	add_autoload_singleton("myth_pause", "res://addons/myth/Pause/PauseAutoload.tscn")
 
 	var toggle_input_0 := InputEventJoypadButton.new()
 	toggle_input_0.button_index = JOY_BUTTON_START
@@ -23,4 +23,4 @@ func _enable_plugin() -> void:
 
 
 func _disable_plugin() -> void:
-	remove_autoload_singleton("myth_game_pauser")
+	remove_autoload_singleton("myth_pause")

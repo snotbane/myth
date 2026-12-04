@@ -24,9 +24,9 @@ buses/default_bus_layout="uid://bcqh7hsfew7e2"
 
 myth_base="*uid://dn781oclq7umf"
 myth_window_handler="*uid://cseudttyodlc5"
-myth_game_pauser="*uid://bwjmwmaivef3d"
 myth_astral_projection="*uid://2riw1kg25qqm"
 myth_terminal="*uid://dn3h52couxgf3"
+myth_pause="*uid://bwjmwmaivef3d"
 
 [display]
 
@@ -42,7 +42,7 @@ naming/script_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/GamePauser/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg", "res://addons/myth_::_game_pauser/plugin.cfg")
+enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/GamePauser/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Pause/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg")
 
 [file_customization]
 
@@ -154,6 +154,8 @@ astral_projection/_plugin_enabled=true
 astral_projection/duplicate_camera_tree=true
 mouse/_plugin_enabled=true
 terminal/_plugin_enabled=true
+game_pauser/_plugin_enabled=true
+pause/_plugin_enabled=true
 
 [physics]
 

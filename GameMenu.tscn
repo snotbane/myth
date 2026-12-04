@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://78ysvniuqc2" path="res://addons/myth/_base/_misc/SoloComponent.gd" id="1_rtg43"]
 [ext_resource type="Script" uid="uid://bp2dwa0a4vw8n" path="res://addons/myth/Input/WindowInputAction.gd" id="3_qsbh7"]
 [ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="4_mmtk5"]
-[ext_resource type="PackedScene" path="res://addons/myth/Setting/system_prefs/SystemPrefsGui.tscn" id="7_qsbh7"]
+[ext_resource type="PackedScene" uid="uid://b84rat36g3lxs" path="res://addons/myth/Setting/system_prefs/SystemPrefsGui.tscn" id="7_qsbh7"]
 
 [node name="game_menu" type="Window" unique_id=345207210]
 oversampling_override = 1.0

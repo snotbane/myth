@@ -500,7 +500,7 @@ func _ready() -> void:
 		parent.remove_child(self)
 		parent.add_child(self, false, INTERNAL_MODE_FRONT)
 
-		try_reorder_autoload("game_pauser", INTERNAL_MODE_FRONT)
+		try_reorder_autoload("pause", INTERNAL_MODE_FRONT)
 		try_reorder_autoload("window_handler", INTERNAL_MODE_FRONT)
 
 		try_reorder_autoload("astral_projection", INTERNAL_MODE_BACK)
