@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bguh2b4spvwp3"]
 
+[ext_resource type="PackedScene" uid="uid://wguwmhnxdmdv" path="res://SaveablePillars.tscn" id="4_2p1cj"]
 [ext_resource type="PhysicsMaterial" uid="uid://d1uglp3gj81m" path="res://addons/myth/_asset/physmat/grass.tres" id="5_6o6xh"]
-[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="6_2p1cj"]
+[ext_resource type="Script" uid="uid://ujagme2ma07g" path="res://addons/myth/Data/DataNode.gd" id="7_2p1cj"]
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="7_oh6ef"]
 [ext_resource type="PackedScene" uid="uid://bsatk3j4yolu5" path="res://addons/myth/Character/FirstPersonCharacter3D.tscn" id="8_3g03d"]
 [ext_resource type="Script" uid="uid://01i7mp0ow5tg" path="res://addons/myth/Draw/spatial_grid/SpatialGrid3D.gd" id="8_f4dnm"]
@@ -16,10 +17,10 @@ sky_material = SubResource("ProceduralSkyMaterial_a4doo")
 
 [sub_resource type="Environment" id="Environment_kuyva"]
 background_mode = 2
-background_energy_multiplier = 0.1
+background_energy_multiplier = 0.5
 sky = SubResource("Sky_8ykxu")
-tonemap_mode = 4
-glow_enabled = true
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
 
 [sub_resource type="GDScript" id="GDScript_igc1g"]
 script/source = "extends Node3D
@@ -81,6 +82,13 @@ points = PackedVector3Array(-1, 4, 4, -1, 4, -4, -1, -4, 4, 1, -4, 4, 1, -4, -4,
 
 [node name="test_level_3d" type="Node3D" unique_id=1999000337]
 
+[node name="data_node" type="Node" parent="." unique_id=890569026]
+script = ExtResource("7_2p1cj")
+file_path = "user://pillars.tres"
+auto_load = true
+auto_touch = true
+metadata/_custom_type_script = "uid://ujagme2ma07g"
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1463623584]
 environment = SubResource("Environment_kuyva")
 
@@ -88,23 +96,15 @@ environment = SubResource("Environment_kuyva")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15779561, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="node_3d" unique_id=24121122]
-transform = Transform3D(-0.49657196, 0.84830225, -0.18384674, -0.76087767, -0.32348633, 0.56251377, 0.4177098, 0.41921344, 0.80608845, -0.5381229, 0.9168335, -0.051453084)
-light_color = Color(0.58000004, 0.804, 1, 1)
-light_energy = 0.025
-
-[node name="mouse_component" type="Node" parent="node_3d" unique_id=1832117440]
-script = ExtResource("6_2p1cj")
-mouse_mode = 2
+transform = Transform3D(0.5979179, -0.012711465, 0.8014565, -0.76087767, -0.32348636, 0.56251377, 0.25210994, -0.94614744, -0.20309018, -0.5381229, 0.9168335, -0.051453084)
+light_color = Color(1, 0.98483336, 0.93, 1)
+light_energy = 0.5
 
 [node name="node_3d_2" type="Node3D" parent="." unique_id=1054162263]
 script = SubResource("GDScript_igc1g")
 
 [node name="mesh_instance_3d" type="Node3D" parent="node_3d_2" unique_id=1907580367]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="mouse_component" type="Node" parent="node_3d_2" unique_id=2092497097]
-script = ExtResource("6_2p1cj")
-mouse_mode = 2
 
 [node name="spatial_grid_3d" type="VisualInstance3D" parent="." unique_id=139476643]
 unique_name_in_owner = false
@@ -167,6 +167,18 @@ text = "Hello!"
 [node name="timer" type="Timer" parent="static_body_3d_9/label_3d" unique_id=159927252]
 wait_time = 3.0
 one_shot = true
+
+[node name="saveable_pillars" parent="." unique_id=1797208225 instance=ExtResource("4_2p1cj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+
+[node name="saveable_pillars_2" parent="." unique_id=461355227 instance=ExtResource("4_2p1cj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 0)
+
+[node name="saveable_pillars_3" parent="." unique_id=1936416807 instance=ExtResource("4_2p1cj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 5)
+
+[node name="saveable_pillars_4" parent="." unique_id=1722349315 instance=ExtResource("4_2p1cj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 5)
 
 [node name="static_body_3d" type="StaticBody3D" parent="." unique_id=1711545539]
 

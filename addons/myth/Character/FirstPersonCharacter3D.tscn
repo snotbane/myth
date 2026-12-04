@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://cevp3pepp1wgl" path="res://addons/myth/Character/CharacterWalkMotion3D.gd" id="13_grbfn"]
 [ext_resource type="Script" uid="uid://c0kd3qhylrb13" path="res://addons/myth/Input/InputAxis2D.gd" id="14_y65cx"]
 [ext_resource type="Script" uid="uid://dktkhjmhr7pko" path="res://addons/myth/Character/CharacterJumpMotion3D.gd" id="15_dp88c"]
+[ext_resource type="Script" uid="uid://byafjekbp4kd6" path="res://addons/myth/Mouse/MouseComponent.gd" id="15_y65cx"]
 [ext_resource type="Texture2D" uid="uid://bf5n3fvqrituk" path="res://addons/myth/_asset/icon/Reticle.svg" id="16_m3swl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_igc1g"]
@@ -133,6 +134,11 @@ mouse_enabled = true
 mouse_sensitivity_setting = &"look_mouse"
 mouse_scalar = Vector2(5, 5)
 metadata/_custom_type_script = "uid://c0kd3qhylrb13"
+
+[node name="mouse_component" type="Node" parent="camera_root" unique_id=102765029]
+script = ExtResource("15_y65cx")
+mouse_mode = 2
+metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
 [node name="gravity" type="Node" parent="." unique_id=95765363]
 script = ExtResource("12_g3n6a")

@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://wguwmhnxdmdv"]
+
+[ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="1_6g8fk"]
+[ext_resource type="Script" uid="uid://3ybx8srtwuex" path="res://Saveable.gd" id="1_78iud"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2p1cj"]
+size = Vector3(0.5, 2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2p1cj"]
+size = Vector3(0.5, 2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6o6xh"]
+albedo_color = Color(1, 0.18333334, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5yut"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p1cj"]
+albedo_color = Color(0, 0.4333334, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3g03d"]
+albedo_color = Color(0, 1, 0.51666665, 1)
+
+[sub_resource type="GDScript" id="GDScript_oh6ef"]
+script/source = "extends Label3D
+
+signal text_changed
+
+func _on_interactable_interact_started(new_message: String) -> void:
+	text = new_message
+	text_changed.emit()
+"
+
+[node name="saveable_pillars" type="Node3D" unique_id=1797208225]
+
+[node name="saveable" type="Node" parent="." unique_id=1230889578]
+script = ExtResource("1_78iud")
+property_paths = Array[NodePath]([NodePath("../label_3d:text")])
+
+[node name="static_body_3d_10" type="StaticBody3D" parent="." unique_id=1412891022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_10" unique_id=584751357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_2p1cj")
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="static_body_3d_10" unique_id=1472407708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_2p1cj")
+surface_material_override/0 = SubResource("StandardMaterial3D_6o6xh")
+
+[node name="interactable" type="Node" parent="static_body_3d_10" unique_id=73343738]
+script = ExtResource("1_6g8fk")
+text = "Select"
+metadata/_custom_type_script = "uid://c16er80fraghl"
+
+[node name="static_body_3d_11" type="StaticBody3D" parent="." unique_id=1333513429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_11" unique_id=1038911841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_2p1cj")
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="static_body_3d_11" unique_id=180567322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_2p1cj")
+surface_material_override/0 = SubResource("StandardMaterial3D_g5yut")
+
+[node name="interactable" type="Node" parent="static_body_3d_11" unique_id=804291566]
+script = ExtResource("1_6g8fk")
+text = "Select"
+metadata/_custom_type_script = "uid://c16er80fraghl"
+
+[node name="static_body_3d_12" type="StaticBody3D" parent="." unique_id=2048257729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_12" unique_id=620032861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_2p1cj")
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="static_body_3d_12" unique_id=23111895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_2p1cj")
+surface_material_override/0 = SubResource("StandardMaterial3D_2p1cj")
+
+[node name="interactable" type="Node" parent="static_body_3d_12" unique_id=202249139]
+script = ExtResource("1_6g8fk")
+text = "Select"
+metadata/_custom_type_script = "uid://c16er80fraghl"
+
+[node name="static_body_3d_13" type="StaticBody3D" parent="." unique_id=1947850231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d_13" unique_id=2139383480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_2p1cj")
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="static_body_3d_13" unique_id=2138074266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_2p1cj")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g03d")
+
+[node name="interactable" type="Node" parent="static_body_3d_13" unique_id=2037192422]
+script = ExtResource("1_6g8fk")
+text = "Select"
+metadata/_custom_type_script = "uid://c16er80fraghl"
+
+[node name="label_3d" type="Label3D" parent="." unique_id=847365852]
+billboard = 1
+no_depth_test = true
+script = SubResource("GDScript_oh6ef")
+
+[connection signal="interact_started" from="static_body_3d_10/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Red"]]
+[connection signal="interact_started" from="static_body_3d_11/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Yellow"]]
+[connection signal="interact_started" from="static_body_3d_12/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Blue"]]
+[connection signal="interact_started" from="static_body_3d_13/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Green"]]
