@@ -38,6 +38,7 @@ func _on_interactable_interact_started(new_message: String) -> void:
 [node name="data" type="Node" parent="." unique_id=701703168]
 script = ExtResource("1_78iud")
 scene_enabled = true
+scene_track_existence = true
 scene_paths = Array[NodePath]([NodePath("../label_3d:text")])
 metadata/_custom_type_script = "uid://ujagme2ma07g"
 

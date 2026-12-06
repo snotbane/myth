@@ -4,11 +4,17 @@
 class_name DataNode
 extends Node
 
+const BUILTIN_SCENE_EXISTS := "scene_exists"
+const BUILTIN_PROPERTY_NAMES : PackedStringArray = []
+
 static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "_changed") -> NodePath:
 	return NodePath(String(path) + custom_suffix)
 
 
 signal data_changed
+
+
+var scene_exists: bool = true
 
 
 var data_parent: DataNode
@@ -40,6 +46,10 @@ var file_auto_touch: bool = true
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "")
 var scene_enabled: bool
 
+## If enabled, this Node will save whether or not it exists. If disabled, do not save this data. Use for things like player items or constructions.
+@export
+var scene_track_existence: bool
+
 @export
 var scene_paths: Array[NodePath]
 
@@ -69,11 +79,43 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 	return result
 
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PREDELETE when scene_exists and scene_track_existence:
+			if get_parent() == null:
+				__freed_directly__()
+				return
+
+			var grandparent := get_parent().get_parent()
+
+			if grandparent and grandparent.is_queued_for_deletion():
+				__freed_indirectly__()
+			else:
+				__freed_directly__()
+
+
+func __freed_indirectly__() -> void:
+	pass
+
+
+func __freed_directly__() -> void:
+	scene_exists = false
+	__data_changed__()
+
 
 func _enter_tree() -> void:
 	if file_enabled:
 		if file_auto_load:
 			load_resource()
+
+
+func _ready() -> void:
+	if data_parent == null:
+		data_parent = Myth.find_ancestor_sibling_of_type(self, "DataNode")
+
+	get_parent().ready.connect(_parent_ready, CONNECT_ONE_SHOT)
+
+	push_resource_to_scene()
 
 	if scene_enabled:
 		for path in scene_paths:
@@ -83,12 +125,9 @@ func _enter_tree() -> void:
 				sig.connect(__data_changed__)
 
 
-func _ready() -> void:
-	if data_parent == null:
-		data_parent = Myth.find_ancestor_sibling_of_type(self, "DataNode")
 
+func _parent_ready() -> void:
 	print(parent_key, " node ready")
-	push_resource_to_scene()
 
 
 func load_resource():
@@ -103,7 +142,7 @@ func load_resource():
 		printerr("Error while loading resource at path: ", file_path)
 		return
 
-	propagate_data()
+	push_data_to_children()
 
 
 func save_resource():
@@ -112,22 +151,22 @@ func save_resource():
 		printerr(error_string(err))
 
 
-func propagate_data() -> void:
+func push_data_to_children() -> void:
 	print(parent_key, " data ready")
 
 	for k: String in resource.data:
-		var k_path := NodePath("/" + k)
+		var k_path := NodePath("../" + k)
 		if k.contains(":"):
 			continue
 
-		var k_node : Node = get_parent().get_node_or_null(k_path)
+		var k_node : Node = get_node_or_null(k_path)
 		var value = resource.data[k]
 
 		if k_node == null:
 			## Needs instantiation
 			pass
 
-			k_node = get_parent().get_node_or_null(k_path)
+			k_node = get_node_or_null(k_path)
 			if k_node == null:
 				printerr("Node '%s' not found, this entry will be deleted." % k)
 				continue
@@ -147,7 +186,7 @@ func propagate_data() -> void:
 
 			elif value is Dictionary:
 				k_data.resource.data = value
-				k_data.propagate_data()
+				k_data.push_data_to_children()
 
 			else:
 				assert(false, "Unimplemented data value type (expected String or Dictionary).")
@@ -163,8 +202,19 @@ func push_resource_to_scene() -> void:
 		return
 
 	if scene_enabled:
-		for k: String in resource.data:
-			Myth.set_node_path_value(get_parent(), NodePath(k), resource.data[k])
+		for key: String in resource.data:
+			push_resource_to_path(key)
+
+		if scene_track_existence and not scene_exists:
+			get_parent().queue_free()
+
+
+func push_resource_to_path(key: String) -> void:
+	var value = resource.data[key]
+	if value is NodePath:
+		value = get_node(value)
+
+	Myth.set_node_path_value(get_parent(), NodePath(key), value)
 
 
 func push_scene_to_resource() -> void:
@@ -174,8 +224,22 @@ func push_scene_to_resource() -> void:
 
 	resource.data = {}
 
+	if scene_track_existence:
+		resource.data[String(name + ":" + BUILTIN_SCENE_EXISTS)] = Myth.get_node_path_value(self, NodePath(".:" + BUILTIN_SCENE_EXISTS))
+
+	for prop_name in BUILTIN_PROPERTY_NAMES:
+		resource.data[String(name + ":" + prop_name)] = Myth.get_node_path_value(self, NodePath(".:" + prop_name))
+
 	for path in scene_paths:
-		resource.data[String(path.slice(1))] = Myth.get_node_path_value(self, path)
+		push_path_to_resource(path)
+
+
+func push_path_to_resource(path: NodePath) -> void:
+	var value = Myth.get_node_path_value(self, path)
+	if value is Node:
+		value = get_path_to(value)
+
+	resource.data[String(path.slice(1))] = value
 
 
 func __data_changed__(_value = null) -> void:
@@ -192,3 +256,8 @@ func clear_all_data() -> void:
 	if data_parent:
 		data_parent.resource.data.erase(parent_key)
 		data_parent.save_resource()
+
+
+func clear_path(path: NodePath) -> void:
+	if data_parent:
+		resource.data.erase("")

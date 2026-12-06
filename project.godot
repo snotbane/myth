@@ -22,11 +22,11 @@ buses/default_bus_layout="uid://bcqh7hsfew7e2"
 
 [autoload]
 
-myth_base="*uid://dn781oclq7umf"
 myth_window_handler="*uid://cseudttyodlc5"
 myth_astral_projection="*uid://2riw1kg25qqm"
 myth_terminal="*uid://dn3h52couxgf3"
 myth_pause="*uid://bwjmwmaivef3d"
+myth_base="*uid://dn781oclq7umf"
 
 [display]
 
@@ -152,10 +152,10 @@ input/binder/allow_add_and_remove_events=true
 ghost/_plugin_enabled=true
 astral_projection/_plugin_enabled=true
 astral_projection/duplicate_camera_tree=true
-mouse/_plugin_enabled=true
-terminal/_plugin_enabled=true
 game_pauser/_plugin_enabled=true
+mouse/_plugin_enabled=true
 pause/_plugin_enabled=true
+terminal/_plugin_enabled=true
 
 [physics]
 
