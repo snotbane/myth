@@ -42,7 +42,7 @@ naming/script_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/GamePauser/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Pause/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg")
+enabled=PackedStringArray("res://addons/myth/AstralProjection/plugin.cfg", "res://addons/myth/Mouse/plugin.cfg", "res://addons/myth/Pause/plugin.cfg", "res://addons/myth/Terminal/plugin.cfg", "res://addons/myth/WindowHandler/plugin.cfg", "res://addons/myth/_base/plugin.cfg")
 
 [file_customization]
 

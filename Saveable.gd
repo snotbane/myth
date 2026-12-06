@@ -21,21 +21,21 @@ var parent_exists: bool = true
 var data_node: DataNode
 
 var self_key: String:
-	get: return String(data_node.get_path_to(self))
+	get: return String(data_node.get_path_to(get_parent()))
 
 func push_data() -> Dictionary:
 	var result := {}
 
 	for path in property_paths:
-		result[path] = Myth.get_node_path_value(self, path)
+		result[String(path)] = Myth.get_node_path_value(self, path)
 
 	return result
 
 
 func pull_data(data: Dictionary) -> void:
 	for path in property_paths:
-		if data.has(path):
-			Myth.set_node_path_value(self, String(path), data[path])
+		if data.has(String(path)):
+			Myth.set_node_path_value(self, path, data[String(path)])
 
 
 func _ready() -> void:
@@ -49,13 +49,13 @@ func _ready() -> void:
 
 	data_node = Myth.find_ancestor_sibling_of_type(self, "DataNode")
 
-	if data_node and data_node.data.data.has(self_key):
-		pull_data(data_node.data.data[self_key])
+	if data_node and data_node.resource.data.has(self_key):
+		pull_data(data_node.resource.data[self_key])
 
 
 func __data_changed__(_value = null) -> void:
 	if data_node:
-		data_node.data.data[String(data_node.get_path_to(self))] = push_data()
+		data_node.resource.data[self_key] = push_data()
 		data_node.save_data()
 		print("Pushed data to ", data_node)
 

@@ -82,11 +82,10 @@ points = PackedVector3Array(-1, 4, 4, -1, 4, -4, -1, -4, 4, 1, -4, 4, 1, -4, -4,
 
 [node name="test_level_3d" type="Node3D" unique_id=1999000337]
 
-[node name="data_node" type="Node" parent="." unique_id=890569026]
+[node name="data" type="Node" parent="." unique_id=890569026]
 script = ExtResource("7_2p1cj")
+file_enabled = true
 file_path = "user://pillars.tres"
-auto_load = true
-auto_touch = true
 metadata/_custom_type_script = "uid://ujagme2ma07g"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1463623584]
@@ -169,16 +168,16 @@ wait_time = 3.0
 one_shot = true
 
 [node name="saveable_pillars" parent="." unique_id=1797208225 instance=ExtResource("4_2p1cj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
 [node name="saveable_pillars_2" parent="." unique_id=461355227 instance=ExtResource("4_2p1cj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
 
 [node name="saveable_pillars_3" parent="." unique_id=1936416807 instance=ExtResource("4_2p1cj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 5)
 
 [node name="saveable_pillars_4" parent="." unique_id=1722349315 instance=ExtResource("4_2p1cj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 5)
 
 [node name="static_body_3d" type="StaticBody3D" parent="." unique_id=1711545539]
 
