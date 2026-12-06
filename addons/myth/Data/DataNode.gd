@@ -15,6 +15,8 @@ signal data_changed
 
 
 var scene_exists: bool = true
+var scene_path: String
+var scene_transform: Variant = null
 
 
 var data_parent: DataNode
@@ -163,6 +165,8 @@ func push_data_to_children() -> void:
 		var value = resource.data[k]
 
 		if k_node == null:
+			var parent_path := NodePath
+
 			## Needs instantiation
 			pass
 

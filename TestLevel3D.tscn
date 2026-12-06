@@ -41,6 +41,34 @@ roughness = 0.03
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_igc1g"]
 
+[sub_resource type="GDScript" id="GDScript_j7yuf"]
+script/source = "extends Node3D
+
+@export
+var root_node : Node
+
+@export_file(\".tscn\", \".scn\")
+var scene_path: String
+
+@onready
+var scene: PackedScene = load(scene_path)
+
+
+
+func create_pillars() -> void:
+	var node = scene.instantiate()
+	add_child(node)
+	node.reparent(root_node)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+		
+	if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
+		create_pillars()
+"
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_igc1g"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_igc1g"]
@@ -141,6 +169,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0958033, 0)
 
 [node name="mesh_instance_3d" type="MeshInstance3D" parent="first_person_character_3d" unique_id=204371507]
 mesh = SubResource("CapsuleMesh_igc1g")
+
+[node name="node_3d" type="Node3D" parent="first_person_character_3d" unique_id=1048865701 node_paths=PackedStringArray("root_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = SubResource("GDScript_j7yuf")
+root_node = NodePath("../..")
+scene_path = "uid://wguwmhnxdmdv"
 
 [node name="static_body_3d_9" type="StaticBody3D" parent="." unique_id=71157058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2317419, 1.095803, -0.3911062)
