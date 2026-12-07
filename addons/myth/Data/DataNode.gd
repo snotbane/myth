@@ -1,7 +1,7 @@
 ## Tracks and saves nodes and properties within a scene.
 ##
 ## Works hierarchically across multiple scenes.
-## NOTE: Must be a direct child of the scene root, and the only one can exist in any given scene.
+## NOTE: Must be a direct child of the scene root, and only one can exist in any given scene.
 @icon("res://addons/myth/Data/DataNode.svg")
 class_name DataNode
 extends Node
