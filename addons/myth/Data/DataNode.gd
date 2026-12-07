@@ -1,13 +1,10 @@
-## Allows you to save specific Node properties in a resource to be transferred between sessions or scenes.
+## Tracks and saves nodes and properties within a scene.
+##
+## Works hierarchically across multiple scenes.
+## NOTE: Must be a direct child of the scene root, and the only one can exist in any given scene.
 @icon("res://addons/myth/Data/DataNode.svg")
-# @tool
 class_name DataNode
 extends Node
-
-## There are three entry points:
-	## Owned in current scene
-	## Manifest on ready
-	## Create at runtime
 
 const BUILTIN_SCENE_EXISTS := "scene_exists"
 const BUILTIN_SCENE_PATH := "scene_path"
@@ -30,6 +27,11 @@ var resource: DataResource
 var data_parent: DataNode
 
 
+## If enabled, this will automatically save the resource file (up the tree) whenever a property changes.
+@export
+var auto_save: bool = false
+
+
 @export_group("Save as File", "file_")
 
 ## If enabled, this node's resource will be saved and loaded from a file.
@@ -50,9 +52,10 @@ var file_auto_load: bool = true
 var file_auto_touch: bool = true
 
 
+
 @export_group("Scene Data", "scene_")
 
-## If enabled, this node will be able to save resource from the scene it belongs to.
+## If enabled, this node will be able to save properties from the scene it belongs to.
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "")
 var scene_enabled: bool
 
@@ -166,7 +169,8 @@ func __freed_directly__() -> void:
 func clear_self_in_data_parent() -> void:
 	if data_parent:
 		data_parent.resource.data.erase(self_key_cached)
-		data_parent.save_resource.call_deferred()
+		if auto_save:
+			data_parent.save_resource()
 
 
 func clear_path(path: NodePath) -> void:
@@ -187,9 +191,7 @@ func load_resource():
 	if FileAccess.file_exists(file_path):
 		resource = ResourceLoader.load(file_path)
 
-	elif file_auto_touch:
-		resource = DataResource.new()
-		save_resource()
+	elif file_auto_touchsave_resource()
 
 	if resource == null:
 		printerr("Error while loading resource at path: ", file_path)
@@ -281,8 +283,6 @@ func push_scene_to_data() -> void:
 	resource.data = {}
 
 	if scene_track_existence:
-		print(get_parent().owner)
-		print(scene_owned)
 		if scene_owned:
 			_push_path_to_data_internal(BUILTIN_SCENE_EXISTS)
 		else:
@@ -309,12 +309,12 @@ func push_path_to_data(path: NodePath) -> void:
 
 
 func __data_changed__(_value = null) -> void:
-	print(self_key_cached, " data changed")
-
 	if is_inside_tree():
 		push_scene_to_data()
 
 	data_parent.resource.data[self_key_cached] = resource.data
-	data_parent.save_resource()
+
+	if auto_save:
+		save_resource()
 
 	data_changed.emit()
