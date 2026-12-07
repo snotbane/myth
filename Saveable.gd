@@ -49,13 +49,13 @@ func _ready() -> void:
 
 	data_node = Myth.find_ancestor_sibling_of_type(self, "DataNode")
 
-	if data_node and data_node.resource.data.has(self_key):
-		pull_data(data_node.resource.data[self_key])
+	if data_node and data_node.resource.props.has(self_key):
+		pull_data(data_node.resource.props[self_key])
 
 
 func __data_changed__(_value = null) -> void:
 	if data_node:
-		data_node.resource.data[self_key] = push_data()
+		data_node.resource.props[self_key] = push_data()
 		data_node.save_data()
 		print("Pushed data to ", data_node)
 

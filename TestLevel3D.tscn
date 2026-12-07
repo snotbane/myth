@@ -53,20 +53,29 @@ var scene_path: String
 @onready
 var scene: PackedScene = load(scene_path)
 
-
+var node_history: Array[Node]
 
 func create_pillars() -> void:
 	var node = scene.instantiate()
-	add_child(node)
-	node.reparent(root_node)
-
+	node_history.push_back(node)
+	root_node.add_child(node)
+	node.global_transform = global_transform
+	
+func destroy_pillars() -> void:
+	if node_history:
+		node_history.pop_back().queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 		
-	if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
-		create_pillars()
+	if event is InputEventKey and event.is_pressed():
+		match event.keycode:
+			KEY_R:
+				create_pillars()
+				
+			KEY_X:
+				destroy_pillars()
 "
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_igc1g"]

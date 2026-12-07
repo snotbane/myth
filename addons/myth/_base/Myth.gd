@@ -159,6 +159,18 @@ static func load_project_setting(setting: String, fallback_path: String = "") ->
 
 #region SceneTree
 
+static func set_node_name_unique(node: Node, name: StringName) -> void:
+	for child in node.get_parent().get_children(true):
+		if child == node:
+			continue
+
+		if child.name == name:
+			set_node_name_unique(node, name + "_")
+			return
+
+	node.name = name
+
+
 ## Creates a [NodePath] from any Node to any value. [param from] is the host [Node] which will
 static func get_node_path_to_any(from: Node = null, to: Object = null, end: Variant = null) -> NodePath:
 	return ^""

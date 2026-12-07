@@ -4,8 +4,18 @@
 class_name DataNode
 extends Node
 
+## There are three entry points:
+	## Owned in current scene
+	## Manifest on ready
+	## Create at runtime
+
 const BUILTIN_SCENE_EXISTS := "scene_exists"
-const BUILTIN_PROPERTY_NAMES : PackedStringArray = []
+const BUILTIN_SCENE_PATH := "scene_path"
+const BUILTIN_SCENE_INTERNAL := "scene_internal"
+
+const BUILTIN_PROPERTY_NAMES : PackedStringArray = [
+	"scene_transform"
+]
 
 static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "_changed") -> NodePath:
 	return NodePath(String(path) + custom_suffix)
@@ -14,10 +24,8 @@ static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "
 signal data_changed
 
 
-var scene_exists: bool = true
-var scene_path: String
-var scene_transform: Variant = null
 
+var resource: DataResource
 
 var data_parent: DataNode
 
@@ -52,34 +60,82 @@ var scene_enabled: bool
 @export
 var scene_track_existence: bool
 
+
+## Use this to manually set the internal mode of this scene, when it is instantiated as the child of another.
+@export
+var scene_internal: Node.InternalMode = INTERNAL_MODE_DISABLED
+
 @export
 var scene_paths: Array[NodePath]
 
 
-var parent_is_scene_root: bool:
-	get: return not get_parent().scene_file_path.is_empty()
+var scene_exists: bool = true
 
-var parent_key: String:
-	get: return String(data_parent.get_path_to(get_parent()).slice(1) if data_parent else "<ROOT>")
+var scene_owned: bool:
+	get: return get_parent().owner != null and get_parent().owner.scene_file_path
 
-var resource: DataResource
+var scene_path: String:
+	get: return get_parent().scene_file_path
+
+var scene_transform: Variant:
+	get: return get_parent().get(&"transform")
+	set(value):
+		if value == null:
+			return
+
+		get_parent().transform = value
+
+
+var self_key_cached: String
+## The name of the key of this [DataNode] in an ancestor's [DataNode]'s resource.
+func get_self_key() -> String:
+	assert(data_parent != null)
+	self_key_cached = String(data_parent.get_path_to(get_parent()).slice(1) if data_parent else "<ROOT>")
+	return self_key_cached
+
+
+
+func get_self_data() -> Dictionary:
+	assert(data_parent != null)
+	if file_enabled or data_parent == null:
+		return resource.data
+	else:
+		if data_parent.resource.data.has(self_key_cached):
+			return data_parent.resource.data[self_key_cached]
+	return {}
 
 
 func _init() -> void:
 	resource = DataResource.new()
 
 
-func _get_configuration_warnings() -> PackedStringArray:
-	var result := PackedStringArray()
+func _ready() -> void:
+	if file_enabled:
+		if file_auto_load:
+			load_resource()
 
-	if not parent_is_scene_root:
-		result.push_back("DataNode must be the direct child of a scene root.")
+	if data_parent == null:
+		data_parent = Myth.find_ancestor_sibling_of_type(self, "DataNode")
+		if data_parent and not scene_owned:
+			## We've just created a node manually (not via scene instantiation)
+			while data_parent.resource.data.has(get_self_key()):
+				## We have now entered a situation in which we (this node) is no longer owned by any scene, but its name matches a node which belongs to the parent scene. This is a problem because it will think we are talking about that node, rather than a new node. So, change the name so it gets saved as a different node.
+				get_parent().name = str(absi(randi()))
 
-	var sibling_count: int = Myth.find_children_of_type(get_parent(), "DataNode").size()
-	if sibling_count > 1:
-		result.push_back("DataNode must be the only one in the scene.")
+			__data_changed__()
 
-	return result
+	if data_parent != null:
+		get_self_key()
+
+	push_data_to_scene()
+
+	if scene_enabled:
+		for path in scene_paths:
+			var sig_path := get_node_path_changed_signal_path(path)
+			var sig = Myth.get_node_path_value(self, sig_path)
+			if sig is Signal:
+				sig.connect(__data_changed__)
+
 
 func _notification(what: int) -> void:
 	match what:
@@ -89,7 +145,6 @@ func _notification(what: int) -> void:
 				return
 
 			var grandparent := get_parent().get_parent()
-
 			if grandparent and grandparent.is_queued_for_deletion():
 				__freed_indirectly__()
 			else:
@@ -101,35 +156,31 @@ func __freed_indirectly__() -> void:
 
 
 func __freed_directly__() -> void:
-	scene_exists = false
-	__data_changed__()
+	if scene_owned:
+		scene_exists = false
+		__data_changed__()
+	else:
+		clear_self_in_data_parent()
 
 
-func _enter_tree() -> void:
+func clear_self_in_data_parent() -> void:
+	if data_parent:
+		data_parent.resource.data.erase(self_key_cached)
+		data_parent.save_resource.call_deferred()
+
+
+func clear_path(path: NodePath) -> void:
+	if data_parent:
+		resource.data.erase("")
+
+
+func save_resource():
 	if file_enabled:
-		if file_auto_load:
-			load_resource()
-
-
-func _ready() -> void:
-	if data_parent == null:
-		data_parent = Myth.find_ancestor_sibling_of_type(self, "DataNode")
-
-	get_parent().ready.connect(_parent_ready, CONNECT_ONE_SHOT)
-
-	push_resource_to_scene()
-
-	if scene_enabled:
-		for path in scene_paths:
-			var sig_path := get_node_path_changed_signal_path(path)
-			var sig = Myth.get_node_path_value(self, sig_path)
-			if sig is Signal:
-				sig.connect(__data_changed__)
-
-
-
-func _parent_ready() -> void:
-	print(parent_key, " node ready")
+		var err := ResourceSaver.save(resource, file_path)
+		if err:
+			printerr(error_string(err))
+	elif data_parent:
+		data_parent.save_resource()
 
 
 func load_resource():
@@ -144,76 +195,77 @@ func load_resource():
 		printerr("Error while loading resource at path: ", file_path)
 		return
 
-	push_data_to_children()
+	manifest_data()
 
 
-func save_resource():
-	var err := ResourceSaver.save(resource, file_path)
-	if err:
-		printerr(error_string(err))
-
-
-func push_data_to_children() -> void:
-	print(parent_key, " data ready")
-
+## Happens at the root data node level, when a file is loaded.
+func manifest_data() -> void:
 	for k: String in resource.data:
 		var k_path := NodePath("../" + k)
 		if k.contains(":"):
 			continue
 
-		var k_node : Node = get_node_or_null(k_path)
+		var node : Node = get_node_or_null(k_path)
 		var value = resource.data[k]
+		var sub_data : Dictionary
 
-		if k_node == null:
-			var parent_path := NodePath
-
-			## Needs instantiation
-			pass
-
-			k_node = get_node_or_null(k_path)
-			if k_node == null:
-				printerr("Node '%s' not found, this entry will be deleted." % k)
-				continue
-
-			# k_node.name = k_path.get_name(k_path.get_name_count() - 1)
-		assert(k_node != null)
-
-		var k_data : DataNode = Myth.find_child_of_type(k_node, "DataNode")
-
-		if k_data is DataNode:
-			k_data.data_parent = self
-
+		if node == null:
 			if value is String:
-				k_data.file_enabled = true
-				k_data.file_auto_load = true
-				k_data.file_path = value
+				sub_data = (load(value) as DataResource).data
 
 			elif value is Dictionary:
-				k_data.resource.data = value
-				k_data.push_data_to_children()
+				sub_data = value
 
 			else:
 				assert(false, "Unimplemented data value type (expected String or Dictionary).")
 
+			var parent: Node = get_node(k_path.slice(0, -1))
+			var child_scene: PackedScene = load(sub_data[name + ":" + BUILTIN_SCENE_PATH])
+			node = child_scene.instantiate()
+			node.name = k_path.get_name(k_path.get_name_count() - 1)
+			parent.add_child.call_deferred(
+				node,
+				false,
+				sub_data.get(
+					name + ":" + BUILTIN_SCENE_INTERNAL,
+					INTERNAL_MODE_DISABLED
+				)
+			)
+
+		var k_data : DataNode = Myth.find_child_of_type(node, "DataNode")
+		k_data.data_parent = self
+
+		if value is String:
+			k_data.file_enabled = true
+			k_data.file_path = value
+			if sub_data:
+				k_data.resource.data = sub_data
+				k_data.file_auto_load = false
+			else:
+				k_data.file_auto_load = true
+
+		elif value is Dictionary:
+			k_data.resource.data = value
+			k_data.manifest_data()
 
 		else:
-			assert(false, "Unimplemented node key type (expected DataNode).")
+			assert(false, "Unimplemented data value type (expected String or Dictionary).")
 
 
-func push_resource_to_scene() -> void:
+func push_data_to_scene() -> void:
 	if resource == null:
-		printerr("DataResource for '%s' is null while pushing resource to scene." % parent_key)
+		printerr("DataResource for '%s' is null while pushing resource to scene." % self_key_cached)
 		return
 
 	if scene_enabled:
 		for key: String in resource.data:
-			push_resource_to_path(key)
+			push_data_to_path(key)
 
 		if scene_track_existence and not scene_exists:
 			get_parent().queue_free()
 
 
-func push_resource_to_path(key: String) -> void:
+func push_data_to_path(key: String) -> void:
 	var value = resource.data[key]
 	if value is NodePath:
 		value = get_node(value)
@@ -221,24 +273,34 @@ func push_resource_to_path(key: String) -> void:
 	Myth.set_node_path_value(get_parent(), NodePath(key), value)
 
 
-func push_scene_to_resource() -> void:
+func push_scene_to_data() -> void:
 	if resource == null:
-		printerr("DataResource for '%s' is null while pushing scene to resource." % parent_key)
+		printerr("DataResource for '%s' is null while pushing scene to resource." % self_key_cached)
 		return
 
 	resource.data = {}
 
 	if scene_track_existence:
-		resource.data[String(name + ":" + BUILTIN_SCENE_EXISTS)] = Myth.get_node_path_value(self, NodePath(".:" + BUILTIN_SCENE_EXISTS))
+		print(get_parent().owner)
+		print(scene_owned)
+		if scene_owned:
+			_push_path_to_data_internal(BUILTIN_SCENE_EXISTS)
+		else:
+			_push_path_to_data_internal(BUILTIN_SCENE_INTERNAL)
+			_push_path_to_data_internal(BUILTIN_SCENE_PATH)
 
 	for prop_name in BUILTIN_PROPERTY_NAMES:
-		resource.data[String(name + ":" + prop_name)] = Myth.get_node_path_value(self, NodePath(".:" + prop_name))
+		_push_path_to_data_internal(prop_name)
 
 	for path in scene_paths:
-		push_path_to_resource(path)
+		push_path_to_data(path)
 
 
-func push_path_to_resource(path: NodePath) -> void:
+func _push_path_to_data_internal(prop_name: String) -> void:
+	resource.data[String(name + ":" + prop_name)] = Myth.get_node_path_value(self, NodePath(".:" + prop_name))
+
+
+func push_path_to_data(path: NodePath) -> void:
 	var value = Myth.get_node_path_value(self, path)
 	if value is Node:
 		value = get_path_to(value)
@@ -247,21 +309,12 @@ func push_path_to_resource(path: NodePath) -> void:
 
 
 func __data_changed__(_value = null) -> void:
-	print(parent_key, " data changed")
+	print(self_key_cached, " data changed")
 
-	push_scene_to_resource()
-	data_parent.resource.data[parent_key] = resource.data
+	if is_inside_tree():
+		push_scene_to_data()
+
+	data_parent.resource.data[self_key_cached] = resource.data
 	data_parent.save_resource()
 
 	data_changed.emit()
-
-
-func clear_all_data() -> void:
-	if data_parent:
-		data_parent.resource.data.erase(parent_key)
-		data_parent.save_resource()
-
-
-func clear_path(path: NodePath) -> void:
-	if data_parent:
-		resource.data.erase("")
