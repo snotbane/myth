@@ -191,7 +191,8 @@ func load_resource():
 	if FileAccess.file_exists(file_path):
 		resource = ResourceLoader.load(file_path)
 
-	elif file_auto_touchsave_resource()
+	elif file_auto_touch:
+		save_resource()
 
 	if resource == null:
 		printerr("Error while loading resource at path: ", file_path)
