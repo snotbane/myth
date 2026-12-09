@@ -20,7 +20,7 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	super._exit_tree()
 
-	Myth.__editor_interface_safe = null
+	# Myth.__editor_interface_safe = null
 
 	remove_autoload_singleton("myth_base")
 
