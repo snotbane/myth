@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="1_6g8fk"]
 [ext_resource type="Script" uid="uid://ujagme2ma07g" path="res://addons/myth/Data/DataNode.gd" id="1_78iud"]
 [ext_resource type="AudioStream" uid="uid://tnaf6fkou2k6" path="res://addons/myth/_asset/sfx/item/hl2_smallmedkit1.ogg" id="4_8xgho"]
-[ext_resource type="Script" uid="uid://bcqweixow3ukv" path="res://addons/myth/Rescue/RescueComponent_For_AudioStreamPlayer.gd" id="5_is2yr"]
+[ext_resource type="Script" uid="uid://bcqweixow3ukv" path="res://addons/myth/Attach/RescueComponent_For_AudioStreamPlayer.gd" id="5_is2yr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p1cj"]
 size = Vector3(0.5, 2, 0.5)

@@ -27,6 +27,8 @@ func _disable_plugin() -> void:
 
 
 func _enter_tree() -> void:
+	super._enter_tree()
+
 	add_project_setting(
 		"myth/window_handler/initial_mode_editor",
 		TYPE_INT,
@@ -42,7 +44,3 @@ func _enter_tree() -> void:
 		PROPERTY_HINT_ENUM,
 		"Windowed:0,Minimized:1,Maximized:2,Fullscreen:3,Exclusive Fullscreen:4",
 	)
-
-
-func _exit_tree() -> void:
-	pass

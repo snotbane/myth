@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="7_oh6ef"]
 [ext_resource type="PackedScene" uid="uid://bsatk3j4yolu5" path="res://addons/myth/Character/FirstPersonCharacter3D.tscn" id="8_3g03d"]
 [ext_resource type="Script" uid="uid://01i7mp0ow5tg" path="res://addons/myth/Draw/spatial_grid/SpatialGrid3D.gd" id="8_f4dnm"]
+[ext_resource type="Script" uid="uid://o20gx1xvaibi" path="res://addons/myth/Attach/AttachComponent.gd" id="8_oh6ef"]
 [ext_resource type="PhysicsMaterial" uid="uid://d05qcy0mlmnkd" path="res://addons/myth/_asset/physmat/tile.tres" id="10_2656r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a4doo"]
@@ -117,7 +118,32 @@ size = Vector3(2, 8, 8)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2656r"]
 points = PackedVector3Array(-1, 4, 4, -1, 4, -4, -1, -4, 4, 1, -4, 4, 1, -4, -4, -1, -4, -4)
 
-[node name="test_level_3d" type="Node3D" unique_id=1999000337]
+[sub_resource type="BoxMesh" id="BoxMesh_j7yuf"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="GDScript" id="GDScript_2656r"]
+script/source = "extends Node3D
+
+@export
+var target_a: Node
+
+@export
+var target_b: Node
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_echo() and event is InputEventKey and event.is_pressed():
+		match event.keycode:
+			KEY_H:
+				#var parent = get_parent()
+				#parent.remove_child(self)
+				#(target_b if parent == target_a else target_a).add_child(self)
+				reparent(target_b if get_parent() == target_a else target_a, event.shift_pressed)
+"
+
+[sub_resource type="SphereMesh" id="SphereMesh_j7yuf"]
+
+[node name="test_level_3d" type="Node3D" unique_id=1999000337 groups=["level"]]
 
 [node name="data" type="Node" parent="." unique_id=890569026]
 script = ExtResource("7_2p1cj")
@@ -311,6 +337,36 @@ mesh = SubResource("PrismMesh_uu0sq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="static_body_3d_6" unique_id=593889964]
 shape = SubResource("ConvexPolygonShape3D_3g03d")
+
+[node name="attach_tests" type="Node3D" parent="." unique_id=1619735804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, -5)
+
+[node name="obj_a" type="Node3D" parent="attach_tests" unique_id=637942437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="attach_tests/obj_a" unique_id=735758285]
+mesh = SubResource("BoxMesh_j7yuf")
+
+[node name="dynamic_obj" type="Node3D" parent="attach_tests/obj_a" unique_id=1834059685 node_paths=PackedStringArray("target_a", "target_b")]
+script = SubResource("GDScript_2656r")
+target_a = NodePath("..")
+target_b = NodePath("../../obj_b")
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="attach_tests/obj_a/dynamic_obj" unique_id=852561872]
+mesh = SubResource("SphereMesh_j7yuf")
+
+[node name="attach_component" type="Node" parent="attach_tests/obj_a/dynamic_obj" unique_id=1662123766]
+script = ExtResource("8_oh6ef")
+reset_enabled = true
+reset_scale = true
+reset_ease = 1
+metadata/_custom_type_script = "uid://o20gx1xvaibi"
+
+[node name="obj_b" type="Node3D" parent="attach_tests" unique_id=1595279077]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2, 0, 0)
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="attach_tests/obj_b" unique_id=212275297]
+mesh = SubResource("BoxMesh_j7yuf")
 
 [connection signal="interact_started" from="static_body_3d_9/interactable" to="static_body_3d_9/label_3d" method="show"]
 [connection signal="interact_started" from="static_body_3d_9/interactable" to="static_body_3d_9/label_3d/timer" method="start"]

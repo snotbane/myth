@@ -2,7 +2,10 @@
 class_name Myth
 extends Node
 
+const CURVE_DEFAULT := preload("res://addons/myth/_base/curve_default.tres")
+
 const AstralProjection := preload("res://addons/myth/AstralProjection/AstralProjection.gd")
+const Attach := preload("res://addons/myth/Attach/Attach.gd")
 const Terminal := preload("res://addons/myth/Terminal/Terminal.gd")
 const WindowHandler := preload("res://addons/myth/WindowHandler/WindowHandler.gd")
 

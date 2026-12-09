@@ -1,11 +1,11 @@
-## Plays audio when a node is destroyed, and then delete the [AudioStreamPlayer] when it is finished.
+## Plays audio when a node is destroyed, and then deletes the [AudioStreamPlayer] when it is finished.
 ##
 ## If the parent is an [AudioStreamPlayer] of some kind, this automatically sets up connections such that (1) the audio plays when rescued, and (2) the player is destroyed once finished.
 class_name RescueComponent_For_AudioStreamPlayer
 extends RescueComponent
 
 
-## If enabled, this will also control the visibility of the node. It will be hidden only when playing audio.
+## If enabled, this will also control the visibility of the node. It will be shown only when playing audio.
 @export
 var hide_and_show: bool
 
