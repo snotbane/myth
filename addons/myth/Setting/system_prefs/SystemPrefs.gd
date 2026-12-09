@@ -166,7 +166,6 @@ var render_upscaling_sharpness: float = ProjectSettings.get_setting("rendering/s
 
 		if viewport:
 			viewport.fsr_sharpness = value
-			print("viewport.fsr_sharpness :: %s" % [ viewport.fsr_sharpness ])
 		# refresh_quality()
 
 		render_upscaling_sharpness_changed.emit()

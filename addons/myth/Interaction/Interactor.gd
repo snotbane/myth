@@ -84,7 +84,6 @@ func _process_ray_cast() -> void:
 	var interactable : Interactable = Myth.find_child_of_type(parent.get_collider(), "Interactable")
 
 	focused_interactable = interactable if filter_interactables(interactable) else null
-	print(interactable)
 
 func _process_shape_cast() -> void:
 	detected_interactables.clear()
