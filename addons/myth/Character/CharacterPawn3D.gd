@@ -141,6 +141,9 @@ func get_ground_physics_material() -> PhysicsMaterial:
 
 ## Defines the method for acquiring the physics material from an object. Use this to override which property should get the physics material. The default is [member StaticBody3D.physics_material_override	]
 func _get_collider_physics_material(collider: Object) -> PhysicsMaterial:
+	if collider == null:
+		return null
+
 	return collider.get(&"physics_material_override")
 
 

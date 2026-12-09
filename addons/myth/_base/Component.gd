@@ -95,6 +95,11 @@ func __on_parent_ready() -> void:
 func _enter_tree() -> void:
 	parent = get_parent()
 
+	if is_node_ready():
+		set_block_signals(not enabled)
+		process_mode = _process_mode_onready if enabled else PROCESS_MODE_DISABLED
+
+
 
 func _exit_tree() -> void:
 	set_block_signals(false)

@@ -16,7 +16,14 @@ var detected_interactables: Array[Interactable]
 var focused_interactable: Interactable:
 	set(value):
 		if focused_interactable == value: return
+
+		if focused_interactable:
+			focused_interactable.tree_exited.disconnect(focus_changed.emit)
+
 		focused_interactable = value
+
+		if focused_interactable:
+			focused_interactable.tree_exited.connect(focus_changed.emit.bind(null))
 
 		focus_changed.emit(focused_interactable)
 
@@ -77,7 +84,7 @@ func _process_ray_cast() -> void:
 	var interactable : Interactable = Myth.find_child_of_type(parent.get_collider(), "Interactable")
 
 	focused_interactable = interactable if filter_interactables(interactable) else null
-
+	print(interactable)
 
 func _process_shape_cast() -> void:
 	detected_interactables.clear()

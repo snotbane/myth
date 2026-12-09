@@ -182,7 +182,7 @@ mesh = SubResource("CapsuleMesh_igc1g")
 [node name="node_3d" type="Node3D" parent="first_person_character_3d" unique_id=1048865701 node_paths=PackedStringArray("root_node")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 script = SubResource("GDScript_j7yuf")
-root_node = NodePath("../..")
+root_node = NodePath("../../pillars")
 scene_path = "uid://wguwmhnxdmdv"
 
 [node name="static_body_3d_9" type="StaticBody3D" parent="." unique_id=71157058]
@@ -210,16 +210,19 @@ text = "Hello!"
 wait_time = 3.0
 one_shot = true
 
-[node name="saveable_pillars" parent="." unique_id=1797208225 instance=ExtResource("4_2p1cj")]
+[node name="pillars" type="Node3D" parent="." unique_id=371512460]
+transform = Transform3D(0.965979, 0, -0.25862056, 0, 1, 0, 0.25862056, 0, 0.965979, 1.0633898, 4.7683716e-07, 0.8648467)
+
+[node name="saveable_pillars" parent="pillars" unique_id=1797208225 instance=ExtResource("4_2p1cj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
-[node name="saveable_pillars_2" parent="." unique_id=461355227 instance=ExtResource("4_2p1cj")]
+[node name="saveable_pillars_2" parent="pillars" unique_id=461355227 instance=ExtResource("4_2p1cj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
 
-[node name="saveable_pillars_3" parent="." unique_id=1936416807 instance=ExtResource("4_2p1cj")]
+[node name="saveable_pillars_3" parent="pillars" unique_id=1936416807 instance=ExtResource("4_2p1cj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 5)
 
-[node name="saveable_pillars_4" parent="." unique_id=1722349315 instance=ExtResource("4_2p1cj")]
+[node name="saveable_pillars_4" parent="pillars" unique_id=1722349315 instance=ExtResource("4_2p1cj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 5)
 
 [node name="static_body_3d" type="StaticBody3D" parent="." unique_id=1711545539]

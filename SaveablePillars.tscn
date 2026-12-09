@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c16er80fraghl" path="res://addons/myth/Interaction/Interactable.gd" id="1_6g8fk"]
 [ext_resource type="Script" uid="uid://ujagme2ma07g" path="res://addons/myth/Data/DataNode.gd" id="1_78iud"]
+[ext_resource type="AudioStream" uid="uid://tnaf6fkou2k6" path="res://addons/myth/_asset/sfx/item/hl2_smallmedkit1.ogg" id="4_8xgho"]
+[ext_resource type="Script" uid="uid://bcqweixow3ukv" path="res://addons/myth/Rescue/RescueComponent_For_AudioStreamPlayer.gd" id="5_is2yr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2p1cj"]
 size = Vector3(0.5, 2, 0.5)
@@ -32,6 +34,8 @@ func _on_interactable_interact_started(new_message: String) -> void:
 	text = new_message
 	text_changed.emit()
 "
+
+[sub_resource type="PrismMesh" id="PrismMesh_igc1g"]
 
 [node name="saveable_pillars" type="Node3D" unique_id=1797208225]
 
@@ -132,6 +136,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 billboard = 1
 no_depth_test = true
 script = SubResource("GDScript_oh6ef")
+
+[node name="node_3d" type="AudioStreamPlayer3D" parent="." unique_id=883367835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+stream = ExtResource("4_8xgho")
+volume_db = -16.0
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="node_3d" unique_id=190304500]
+mesh = SubResource("PrismMesh_igc1g")
+
+[node name="rescue_component" type="Node" parent="node_3d" unique_id=655836379]
+script = ExtResource("5_is2yr")
+hide_and_show = true
+metadata/_custom_type_script = "uid://bcqweixow3ukv"
 
 [connection signal="interact_started" from="red/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Red"]]
 [connection signal="interact_started" from="yellow/interactable" to="label_3d" method="_on_interactable_interact_started" binds= ["Yellow"]]

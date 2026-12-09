@@ -7,10 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://b1mln1n6k7kd0" path="res://addons/myth/Pause/PauseComponent.svg" id="5_f0w0i"]
 
 [node name="game_pauser_autoload" type="Node" unique_id=542452153]
+process_mode = 3
 script = ExtResource("1_dhauw")
 metadata/_custom_type_script = "uid://bm6w56jagehav"
 
 [node name="auto_pause_on_application_left" type="Node" parent="." unique_id=1696742564]
+process_mode = 3
 script = ExtResource("2_dhauw")
 metadata/_custom_type_script = "uid://cea8wy22u5a2a"
 
@@ -21,7 +23,6 @@ actuate_mode = 0
 metadata/_custom_type_script = "uid://bolu65ie3sr1h"
 
 [node name="canvas_layer" type="CanvasLayer" parent="." unique_id=21501912]
-process_mode = 3
 visible = false
 
 [node name="control" type="Control" parent="canvas_layer" unique_id=1736029603]
