@@ -37,7 +37,6 @@ priority = 1
 metadata/_custom_type_script = "uid://byafjekbp4kd6"
 
 [node name="system_prefs_gui" parent="control" unique_id=647201518 instance=ExtResource("7_qsbh7")]
-visible = false
 layout_mode = 1
 
 [connection signal="changed" from="input_toggle" to="." method="set_visible"]

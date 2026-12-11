@@ -1,9 +1,9 @@
 [gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bcinsxpkcsfc3"]
 
-[ext_resource type="AudioStream" uid="uid://dsv8qjryy4mv5" path="res://addons/myth/_asset/sfx/footstep/tile1.ogg" id="1_lgrw7"]
-[ext_resource type="AudioStream" uid="uid://brfpm550s8g6l" path="res://addons/myth/_asset/sfx/footstep/tile2.ogg" id="2_nygbl"]
-[ext_resource type="AudioStream" uid="uid://bvirmplypb62v" path="res://addons/myth/_asset/sfx/footstep/tile3.ogg" id="3_mtfx3"]
-[ext_resource type="AudioStream" uid="uid://cyxykyubs56gi" path="res://addons/myth/_asset/sfx/footstep/tile4.ogg" id="4_8p6uh"]
+[ext_resource type="AudioStream" uid="uid://dsv8qjryy4mv5" path="res://addons/myth/_asset/sfx/footstep/hl2_tile1.ogg" id="1_lgrw7"]
+[ext_resource type="AudioStream" uid="uid://brfpm550s8g6l" path="res://addons/myth/_asset/sfx/footstep/hl2_tile2.ogg" id="2_nygbl"]
+[ext_resource type="AudioStream" uid="uid://bvirmplypb62v" path="res://addons/myth/_asset/sfx/footstep/hl2_tile3.ogg" id="3_mtfx3"]
+[ext_resource type="AudioStream" uid="uid://cyxykyubs56gi" path="res://addons/myth/_asset/sfx/footstep/hl2_tile4.ogg" id="4_8p6uh"]
 
 [resource]
 random_pitch = 1.0594631
