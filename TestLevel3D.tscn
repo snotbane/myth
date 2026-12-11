@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bguh2b4spvwp3"]
 
+[ext_resource type="PackedScene" uid="uid://b3oio71p0rgdr" path="res://addons/myth/Setting/system_prefs/SystemPrefsExample.tscn" id="1_3g03d"]
 [ext_resource type="PackedScene" uid="uid://wguwmhnxdmdv" path="res://SaveablePillars.tscn" id="4_2p1cj"]
 [ext_resource type="PhysicsMaterial" uid="uid://d1uglp3gj81m" path="res://addons/myth/_asset/physmat/grass.tres" id="5_6o6xh"]
 [ext_resource type="Script" uid="uid://ujagme2ma07g" path="res://addons/myth/Data/DataNode.gd" id="7_2p1cj"]
@@ -144,6 +145,33 @@ func _unhandled_input(event: InputEvent) -> void:
 [sub_resource type="SphereMesh" id="SphereMesh_j7yuf"]
 
 [node name="test_level_3d" type="Node3D" unique_id=1999000337 groups=["level"]]
+
+[node name="canvas_layer" type="CanvasLayer" parent="." unique_id=922870155]
+
+[node name="control" type="Control" parent="canvas_layer" unique_id=1591069847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="margin_container" type="MarginContainer" parent="canvas_layer/control" unique_id=1482889986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="system_prefs_gui" parent="canvas_layer/control/margin_container" unique_id=647201518 instance=ExtResource("1_3g03d")]
+layout_mode = 2
 
 [node name="data" type="Node" parent="." unique_id=890569026]
 script = ExtResource("7_2p1cj")

@@ -18,7 +18,7 @@ static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "
 	return NodePath(String(path) + custom_suffix)
 
 
-signal data_changed
+signal data_changed(key: StringName, value: Variant)
 
 
 
@@ -72,6 +72,10 @@ var scene_internal: Node.InternalMode = INTERNAL_MODE_DISABLED
 var scene_paths: Array[NodePath]
 
 
+@export
+var scene_mappings: Dictionary[NodePath, StringName]
+
+
 var scene_exists: bool = true
 
 var scene_owned: bool:
@@ -93,7 +97,13 @@ var self_key_cached: String
 ## The name of the key of this [DataNode] in an ancestor's [DataNode]'s resource.
 func get_self_key() -> String:
 	assert(data_parent != null)
-	self_key_cached = String(data_parent.get_path_to(get_parent()).slice(1) if data_parent else "<ROOT>")
+
+	var parent_path : NodePath = data_parent.get_path_to(get_parent()).slice(1)
+	if parent_path in data_parent.scene_mappings:
+		self_key_cached = data_parent.scene_mappings[parent_path]
+	else:
+		self_key_cached = String(parent_path)
+
 	return self_key_cached
 
 
@@ -125,7 +135,7 @@ func _ready() -> void:
 				## We have now entered a situation in which we (this node) is no longer owned by any scene, but its name matches a node which belongs to the parent scene. This is a problem because it will think we are talking about that node, rather than a new node. So, change the name so it gets saved as a different node.
 				get_parent().name = str(absi(randi()))
 
-			__data_changed__()
+			__data_changed__(null, get_self_key())
 
 	if data_parent != null:
 		get_self_key()
@@ -133,11 +143,11 @@ func _ready() -> void:
 	push_data_to_scene()
 
 	if scene_enabled:
-		for path in scene_paths:
+		for path in scene_mappings:
 			var sig_path := get_node_path_changed_signal_path(path)
 			var sig = Myth.get_node_path_value(self, sig_path)
 			if sig is Signal:
-				sig.connect(__data_changed__)
+				sig.connect(__data_changed__.bind(scene_mappings[path]))
 
 
 func _notification(what: int) -> void:
@@ -161,7 +171,7 @@ func __freed_indirectly__() -> void:
 func __freed_directly__() -> void:
 	if scene_owned:
 		scene_exists = false
-		__data_changed__()
+		__data_changed__(scene_exists, name + ":scene_exists")
 	else:
 		clear_self_in_data_parent()
 
@@ -201,15 +211,22 @@ func load_resource():
 	manifest_data()
 
 
+func localize_key_to_path(key: String) -> String:
+	return (scene_mappings.find_key(key)
+	if key in scene_mappings.values()
+	else key)
+
+
 ## Happens at the root data node level, when a file is loaded.
 func manifest_data() -> void:
-	for k: String in resource.data:
-		var k_path := NodePath("../" + k)
-		if k.contains(":"):
+	for key: String in resource.data:
+		var path := NodePath("../" + localize_key_to_path(key))
+
+		if String(path).contains(":"):
 			continue
 
-		var node : Node = get_node_or_null(k_path)
-		var value = resource.data[k]
+		var node : Node = get_node_or_null(path)
+		var value = resource.data[key]
 		var sub_data : Dictionary
 
 		if node == null:
@@ -222,10 +239,10 @@ func manifest_data() -> void:
 			else:
 				assert(false, "Unimplemented data value type (expected String or Dictionary).")
 
-			var parent: Node = get_node(k_path.slice(0, -1))
+			var parent: Node = get_node(path.slice(0, -1))
 			var child_scene: PackedScene = load(sub_data[name + ":" + BUILTIN_SCENE_PATH])
 			node = child_scene.instantiate()
-			node.name = k_path.get_name(k_path.get_name_count() - 1)
+			node.name = path.get_name(path.get_name_count() - 1)
 			parent.add_child.call_deferred(
 				node,
 				false,
@@ -235,21 +252,21 @@ func manifest_data() -> void:
 				)
 			)
 
-		var k_data : DataNode = Myth.find_child_of_type(node, "DataNode")
-		k_data.data_parent = self
+		var key_node : DataNode = Myth.find_child_of_type(node, "DataNode")
+		key_node.data_parent = self
 
 		if value is String:
-			k_data.file_enabled = true
-			k_data.file_path = value
+			key_node.file_enabled = true
+			key_node.file_path = value
 			if sub_data:
-				k_data.resource.data = sub_data
-				k_data.file_auto_load = false
+				key_node.resource.data = sub_data
+				key_node.file_auto_load = false
 			else:
-				k_data.file_auto_load = true
+				key_node.file_auto_load = true
 
 		elif value is Dictionary:
-			k_data.resource.data = value
-			k_data.manifest_data()
+			key_node.resource.data = value
+			key_node.manifest_data()
 
 		else:
 			assert(false, "Unimplemented data value type (expected String or Dictionary).")
@@ -273,7 +290,7 @@ func push_data_to_path(key: String) -> void:
 	if value is NodePath:
 		value = get_node(value)
 
-	Myth.set_node_path_value(get_parent(), NodePath(key), value)
+	Myth.set_node_path_value(get_parent(), NodePath(localize_key_to_path(key)).slice(1), value)
 
 
 func push_scene_to_data() -> void:
@@ -293,7 +310,7 @@ func push_scene_to_data() -> void:
 	for prop_name in BUILTIN_PROPERTY_NAMES:
 		_push_path_to_data_internal(prop_name)
 
-	for path in scene_paths:
+	for path in scene_mappings:
 		push_path_to_data(path)
 
 
@@ -306,10 +323,15 @@ func push_path_to_data(path: NodePath) -> void:
 	if value is Node:
 		value = get_path_to(value)
 
-	resource.data[String(path.slice(1))] = value
+	var key : String = (
+		scene_mappings[path]
+		if path in scene_mappings
+		else String(path.slice(1))
+	)
+	resource.data[key] = value
 
 
-func __data_changed__(_value = null) -> void:
+func __data_changed__(value: Variant, key: String) -> void:
 	if is_inside_tree():
 		push_scene_to_data()
 
@@ -318,4 +340,4 @@ func __data_changed__(_value = null) -> void:
 	if auto_save:
 		save_resource()
 
-	data_changed.emit()
+	data_changed.emit(key, value)

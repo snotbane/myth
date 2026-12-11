@@ -47,6 +47,8 @@ func _init() -> void:
 func _ready() -> void:
 	_refresh_text()
 
+	return
+
 	match dimensions + 1:
 		1: dynamic_value = SystemPrefs.inst.get_sensitivity_1d(key)
 		2: dynamic_value = SystemPrefs.inst.get_sensitivity_2d(key)

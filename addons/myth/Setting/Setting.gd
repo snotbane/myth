@@ -1,10 +1,143 @@
+## A unifiable Control to handle user-defined values.
+##
+## Supports a handful of child controls.
 @icon("res://addons/myth/Setting/Setting.svg")
 @tool
 class_name Setting
 extends HBoxContainer
 
+
+class ChildHandler \
+extends Object:
+	var setup: Callable
+	var get_value: Callable
+	var set_value: Callable
+	var qualify: Callable
+
+	func _init(
+		__setup__: Callable,
+		__get_value__: Callable,
+		__set_value__: Callable,
+		__qualify__: Callable = Callable(),
+	) -> void:
+		setup = __setup__
+		get_value = __get_value__
+		set_value = __set_value__
+		qualify = __qualify__
+
+
+## Use this to define custom implementations for setting up a child. Each entry in the dictionary should be a [String] key with a [Callable] value. The [Callable] should be a static function set up like so: `func(this: Setting, child: Control) -> void`
+func _get_custom_child_handlers() -> Dictionary:
+	return {}
+
+
+static var CHILD_HANDLERS : Dictionary = {
+	"OptionButton": ChildHandler.new(
+		## setup
+		(func(this: Setting, child: OptionButton) -> void:
+			child.item_selected.connect(this.__on_child_value_changed__.unbind(1))
+			),
+
+		## get_value
+		(func(child: OptionButton) -> Variant:
+			return child.get_selected_id()
+			),
+
+		## set_value
+		(func(child: OptionButton, value: Variant) -> void:
+			for opt in child.item_count:
+				if child.get_item_id(opt) == value:
+					child.selected = opt
+					child.item_selected.emit(child.selected)
+					break
+			),
+		),
+
+
+	"Range": ChildHandler.new(
+		## setup
+		(func(this: Setting, child: Range) -> void:
+			if child is Slider:
+				child.drag_ended.connect(this.__on_child_value_changed__.unbind(1))
+			else:
+				child.value_changed.connect(this.__on_child_value_changed__.unbind(1))
+			),
+
+		## get_value
+		(func(child: Range) -> Variant:
+			return child.value
+			),
+
+		## set_value
+		(func(child: Range, value: Variant) -> void:
+			child.value = value
+			),
+	),
+
+
+	"BaseButton": ChildHandler.new(
+		## setup
+		(func(this: Setting, child: BaseButton) -> void:
+			child.toggled.connect(this.__on_child_value_changed__.unbind(1))
+			),
+
+		## get_value
+		(func(child: BaseButton) -> Variant:
+			return child.button_pressed
+			),
+
+		## set_value
+		(func(child: BaseButton, value: Variant) -> void:
+			child.button_pressed = value
+			),
+
+		## qualify
+		(func(this: Setting, child: BaseButton) -> bool:
+			return child.toggle_mode
+			),
+	),
+
+	"InputBinder": ChildHandler.new(
+		## setup
+		(func(this: Setting, child: InputBinder) -> void:
+			child.action_data_changed.connect(this.__on_child_value_changed__)
+			),
+
+		## get_value
+		(func(child: InputBinder) -> Variant:
+			return child.action_data
+			),
+
+		## set_value
+		(func(child: InputBinder, value: Variant) -> void:
+			child.action_data = value
+			),
+	),
+
+
+	"SensitivityBinder": ChildHandler.new(
+		## setup
+		(func(this: Setting, child: SensitivityBinder) -> void:
+			child.dynamic_value_changed.connect(this.__on_child_value_changed__)
+			),
+
+		## get_value
+		(func(child: SensitivityBinder) -> Variant:
+			return child.dynamic_value
+			),
+
+		## set_value
+		(func(child: SensitivityBinder, value: Variant) -> void:
+			child.dynamic_value = value
+			),
+	),
+}
+
+
 signal reseted
+
 signal child_value_changed(value: Variant)
+
 
 func _init() -> void:
 	label = Label.new()
@@ -31,81 +164,59 @@ func _init() -> void:
 	reset_button.pressed.connect(reset)
 
 
+var child_handler: ChildHandler
+
 var child: Control:
 	set(value):
 		if child == value:
 			return
 
 		child = value
+		child_handler = null
 
-		if child is OptionButton:
-			child.item_selected.connect(_on_child_value_changed.unbind(1))
+		if child == null:
+			return
 
-		elif child is Range:
-			if child is Slider:
-				child.drag_ended.connect(_on_child_value_changed.unbind(1))
-			else:
-				child.value_changed.connect(_on_child_value_changed.unbind(1))
+		var handlers := _get_custom_child_handlers().merged(CHILD_HANDLERS)
+		for type: String in handlers:
+			if not Myth.is_value_of_type(child, type, false):
+				continue
 
-		elif child is BaseButton and child.toggle_mode:
-			child.toggled.connect(_on_child_value_changed.unbind(1))
+			if not (
+				handlers[type].qualify.is_null()
+				or handlers[type].qualify.call(self, child)
+			):
+				continue
 
-		elif child is InputBinder:
-			child.action_data_changed.connect(_on_child_value_changed)
+			child_handler = handlers[type]
+			child_handler.setup.call(self, child)
 
-		elif child is SensitivityBinder:
-			child.dynamic_value_changed.connect(_on_child_value_changed)
+			break
 
+
+var initial_value: Variant
 
 var child_value: Variant:
 	get:
-		if child is OptionButton:
-			return child.get_selected_id()
-		elif child is Range:
-			return child.value
-		elif child is BaseButton and child.toggle_mode:
-			return child.button_pressed
-		elif child is InputBinder:
-			return child.action_data
-		elif child is SensitivityBinder:
-			return child.dynamic_value
-		else:
-			return null
+		return child_handler.get_value.call(child) if child_handler else null
+
 	set(value):
 		if child_value == value:
 			return
 
-		if child is OptionButton:
-			for opt in child.item_count:
-				if child.get_item_id(opt) == value:
-					child.selected = opt
-					child.item_selected.emit(child.selected)
-					break
+		if not is_node_ready():
+			await ready
 
-		elif child is Range:
-			child.value = value
+		if child_handler:
+			child_handler.set_value.call(child, value)
 
-		elif child is BaseButton and child.toggle_mode:
-			child.button_pressed = value
-
-		elif child is InputBinder:
-			child.action_data = value
-
-		elif child is SensitivityBinder:
-			child.dynamic_value = value
-
-		else:
-			pass
-
-		_on_child_value_changed()
+		__on_child_value_changed__()
 
 
-func _on_child_value_changed() -> void:
+func __on_child_value_changed__() -> void:
 	refresh_reset()
 	child_value_changed.emit(child_value)
 
-
-var initial_value: Variant
 
 @export_group("Reset", "reset_")
 
@@ -146,17 +257,15 @@ var label_label_settings: LabelSettings:
 
 func _ready() -> void:
 	for c in get_children():
-		if (
-			c is OptionButton
-			or c is Range
-			or (c is BaseButton and c.toggle_mode)
-			or c is InputBinder
-			or c is SensitivityBinder
-		):
-			child = c
+		if c is not Control:
+			continue
 
-	if child == null:
-		printerr("No valid child could be found for Setting '%s'" % name)
+		child = c
+		if child_handler != null:
+			break
+
+	if child_handler == null:
+		printerr("No valid child (or associated handler) could be found for Setting '%s'" % name)
 		return
 
 	initial_value = child_value

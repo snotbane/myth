@@ -552,10 +552,10 @@ ghost/_plugin_enabled=true
 astral_projection/_plugin_enabled=true
 astral_projection/duplicate_camera_tree=true
 game_pauser/_plugin_enabled=true
+window_handler/_plugin_enabled=true
 mouse/_plugin_enabled=true
 pause/_plugin_enabled=true
 terminal/_plugin_enabled=true
-window_handler/_plugin_enabled=true
 
 [physics]
 
