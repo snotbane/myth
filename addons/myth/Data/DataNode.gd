@@ -18,6 +18,8 @@ static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "
 	return NodePath(String(path) + custom_suffix)
 
 
+signal data_loaded
+
 signal data_changed(key: StringName, value: Variant)
 
 
@@ -68,12 +70,9 @@ var scene_track_existence: bool
 @export
 var scene_internal: Node.InternalMode = INTERNAL_MODE_DISABLED
 
-@export
-var scene_paths: Array[NodePath]
-
 
 @export
-var scene_mappings: Dictionary[NodePath, StringName]
+var scene_mappings: Dictionary[String, NodePath]
 
 
 var scene_exists: bool = true
@@ -99,8 +98,9 @@ func get_self_key() -> String:
 	assert(data_parent != null)
 
 	var parent_path : NodePath = data_parent.get_path_to(get_parent()).slice(1)
-	if parent_path in data_parent.scene_mappings:
-		self_key_cached = data_parent.scene_mappings[parent_path]
+
+	if parent_path in data_parent.scene_mappings.values():
+		self_key_cached = data_parent.scene_mappings.find_key(parent_path)
 	else:
 		self_key_cached = String(parent_path)
 
@@ -116,6 +116,10 @@ func get_self_data() -> Dictionary:
 		if data_parent.resource.data.has(self_key_cached):
 			return data_parent.resource.data[self_key_cached]
 	return {}
+
+
+func get_data(key: String, default: Variant = null) -> Variant:
+	return resource.data.get(key, default)
 
 
 func _init() -> void:
@@ -143,11 +147,11 @@ func _ready() -> void:
 	push_data_to_scene()
 
 	if scene_enabled:
-		for path in scene_mappings:
-			var sig_path := get_node_path_changed_signal_path(path)
+		for key: String in scene_mappings:
+			var sig_path := get_node_path_changed_signal_path(scene_mappings[key])
 			var sig = Myth.get_node_path_value(self, sig_path)
 			if sig is Signal:
-				sig.connect(__data_changed__.bind(scene_mappings[path]))
+				sig.connect(__data_changed__.bind(key))
 
 
 func _notification(what: int) -> void:
@@ -210,11 +214,11 @@ func load_resource():
 
 	manifest_data()
 
+	data_loaded.emit()
+
 
 func localize_key_to_path(key: String) -> String:
-	return (scene_mappings.find_key(key)
-	if key in scene_mappings.values()
-	else key)
+	return scene_mappings.get(key, key)
 
 
 ## Happens at the root data node level, when a file is loaded.
@@ -222,7 +226,7 @@ func manifest_data() -> void:
 	for key: String in resource.data:
 		var path := NodePath("../" + localize_key_to_path(key))
 
-		if String(path).contains(":"):
+		if get_node_or_null(path) == null or String(path).contains(":"):
 			continue
 
 		var node : Node = get_node_or_null(path)
@@ -310,8 +314,8 @@ func push_scene_to_data() -> void:
 	for prop_name in BUILTIN_PROPERTY_NAMES:
 		_push_path_to_data_internal(prop_name)
 
-	for path in scene_mappings:
-		push_path_to_data(path)
+	for key: String in scene_mappings:
+		push_path_to_data(scene_mappings[key])
 
 
 func _push_path_to_data_internal(prop_name: String) -> void:
@@ -323,11 +327,10 @@ func push_path_to_data(path: NodePath) -> void:
 	if value is Node:
 		value = get_path_to(value)
 
-	var key : String = (
-		scene_mappings[path]
-		if path in scene_mappings
-		else String(path.slice(1))
-	)
+	var key = scene_mappings.find_key(path)
+	if key == null:
+		key = String(path.slice(1))
+
 	resource.data[key] = value
 
 

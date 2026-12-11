@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://cbhbi7yfp45xs"]
 
 [ext_resource type="Script" uid="uid://ujagme2ma07g" path="res://addons/myth/Data/DataNode.gd" id="1_7hm7s"]
+[ext_resource type="Script" uid="uid://c54tugjtifat6" path="res://addons/myth/Setting/system_prefs/SystemPrefsAutoload.gd" id="1_hqx86"]
 
 [node name="system_prefs_autoload" type="Node" unique_id=381609887]
+script = ExtResource("1_hqx86")
 
 [node name="data_node" type="Node" parent="." unique_id=673593272]
 script = ExtResource("1_7hm7s")
 file_enabled = true
 file_path = "user://system_prefs.tres"
 metadata/_custom_type_script = "uid://ujagme2ma07g"
+
+[connection signal="data_loaded" from="data_node" to="." method="_on_data_loaded" flags=18]

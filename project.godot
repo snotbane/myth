@@ -27,6 +27,7 @@ myth_astral_projection="*uid://2riw1kg25qqm"
 myth_terminal="*uid://dn3h52couxgf3"
 myth_pause="*uid://bwjmwmaivef3d"
 myth_base="*res://addons/myth/_base/Myth.gd"
+SystemPrefsAutoload="*uid://cbhbi7yfp45xs"
 
 [display]
 

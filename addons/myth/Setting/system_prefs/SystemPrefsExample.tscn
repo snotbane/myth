@@ -45,8 +45,8 @@ auto_save = true
 file_enabled = true
 file_path = "user://system_prefs.tres"
 scene_enabled = true
-scene_mappings = Dictionary[NodePath, StringName]({
-NodePath("../tab_container/Video/scroll_container/v_box_container/window/v_box_container/ui_scale:child_value"): &"ui_scale"
+scene_mappings = Dictionary[String, NodePath]({
+"ui_scale": NodePath("../tab_container/Video/scroll_container/v_box_container/window/v_box_container/ui_scale:child_value")
 })
 metadata/_custom_type_script = "uid://ujagme2ma07g"
 
