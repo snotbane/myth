@@ -7,11 +7,8 @@ func _on_data_changed(key: StringName, value: Variant) -> void:
 
 
 func _on_data_loaded(data: DataNode) -> void:
-	print("SystemPrefs :: ")
+	var root_window := get_tree().root
+	var root_viewport := root_window.get_viewport()
 
-	print(data.resource.data)
-
-	print("get_tree(): ", get_tree())
-	print("get_tree().root: ", get_tree().root)
-
-	get_tree().root.content_scale_factor = data.get_data("ui_scale", 1.0)
+	root_window.mode = data.get_data()
+	root_window.content_scale_factor = data.get_data("ui_scale", 1.0)
