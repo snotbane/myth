@@ -21,13 +21,13 @@ var window_mode: Window.Mode:
 
 var is_fullscreen: bool:
 	get:
-		if SystemPrefs.inst:
-			return SystemPrefs.inst.is_fullscreen
+		if SystemSettings.inst:
+			return SystemSettings.inst.is_fullscreen
 		else:
 			return window_mode >= Window.Mode.MODE_FULLSCREEN
 	set(value):
-		if SystemPrefs.inst:
-			SystemPrefs.inst.is_fullscreen = value
+		if SystemSettings.inst:
+			SystemSettings.inst.is_fullscreen = value
 		else:
 			window_mode = Window.Mode.MODE_FULLSCREEN if value else Window.Mode.MODE_WINDOWED
 

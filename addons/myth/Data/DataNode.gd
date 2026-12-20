@@ -9,13 +9,10 @@ extends Node
 const BUILTIN_SCENE_EXISTS := "scene_exists"
 const BUILTIN_SCENE_PATH := "scene_path"
 const BUILTIN_SCENE_INTERNAL := "scene_internal"
-
-const BUILTIN_PROPERTY_NAMES : PackedStringArray = [
-	"scene_transform"
-]
+const BUILTIN_SCENE_TRANSFORM := "scene_transform"
 
 static func get_node_path_changed_signal_path(path: NodePath, custom_suffix := "_changed") -> NodePath:
-	return NodePath(String(path) + custom_suffix)
+	return NodePath(String(path) + custom_suffix) if path.get_subname_count() > 0 else ""
 
 
 signal data_loaded
@@ -118,8 +115,15 @@ func get_self_data() -> Dictionary:
 	return {}
 
 
-func get_data(key: String, default: Variant = null) -> Variant:
-	return resource.data.get(key, default)
+func get_data(keys: String, default: Variant = null) -> Variant:
+	var result: Variant = resource.data
+	for key in keys.split("."):
+		if result is not Dictionary:
+			return default
+
+		result = result.get(key, default)
+
+	return result
 
 
 func _init() -> void:
@@ -149,9 +153,19 @@ func _ready() -> void:
 	if scene_enabled:
 		for key: String in scene_mappings:
 			var sig_path := get_node_path_changed_signal_path(scene_mappings[key])
+			if sig_path.is_empty():
+				continue
+
 			var sig = Myth.get_node_path_value(self, sig_path)
 			if sig is Signal:
 				sig.connect(__data_changed__.bind(key))
+
+	get_parent().ready.connect(_parent_ready, CONNECT_ONE_SHOT)
+
+
+func _parent_ready() -> void:
+	push_scene_to_data()
+	save_resource.call_deferred()
 
 
 func _notification(what: int) -> void:
@@ -226,7 +240,7 @@ func manifest_data() -> void:
 	for key: String in resource.data:
 		var path := NodePath("../" + localize_key_to_path(key))
 
-		if get_node_or_null(path) == null or String(path).contains(":"):
+		if get_node_or_null(path) == null or path.get_subname_count() > 0:
 			continue
 
 		var node : Node = get_node_or_null(path)
@@ -256,21 +270,24 @@ func manifest_data() -> void:
 				)
 			)
 
-		var key_node : DataNode = Myth.find_child_of_type(node, "DataNode")
-		key_node.data_parent = self
+		var key_data_node : DataNode = Myth.find_child_of_type(node, "DataNode")
+		if key_data_node == null:
+			continue
+
+		key_data_node.data_parent = self
 
 		if value is String:
-			key_node.file_enabled = true
-			key_node.file_path = value
+			key_data_node.file_enabled = true
+			key_data_node.file_path = value
 			if sub_data:
-				key_node.resource.data = sub_data
-				key_node.file_auto_load = false
+				key_data_node.resource.data = sub_data
+				key_data_node.file_auto_load = false
 			else:
-				key_node.file_auto_load = true
+				key_data_node.file_auto_load = true
 
 		elif value is Dictionary:
-			key_node.resource.data = value
-			key_node.manifest_data()
+			key_data_node.resource.data = value
+			key_data_node.manifest_data()
 
 		else:
 			assert(false, "Unimplemented data value type (expected String or Dictionary).")
@@ -294,7 +311,16 @@ func push_data_to_path(key: String) -> void:
 	if value is NodePath:
 		value = get_node(value)
 
-	Myth.set_node_path_value(get_parent(), NodePath(localize_key_to_path(key)).slice(1), value)
+	var path := NodePath(localize_key_to_path(key)).slice(1)
+
+	if path.get_subname_count() > 0:
+		Myth.set_node_path_value(get_parent(), path, value)
+	elif value is Dictionary:
+		var node := get_parent().get_node_or_null(path)
+		if node == null:
+			return
+
+		_push_node_data_dictionary(node, value)
 
 
 func push_scene_to_data() -> void:
@@ -311,8 +337,8 @@ func push_scene_to_data() -> void:
 			_push_path_to_data_internal(BUILTIN_SCENE_INTERNAL)
 			_push_path_to_data_internal(BUILTIN_SCENE_PATH)
 
-	for prop_name in BUILTIN_PROPERTY_NAMES:
-		_push_path_to_data_internal(prop_name)
+		if scene_transform != null:
+			_push_path_to_data_internal(BUILTIN_SCENE_TRANSFORM)
 
 	for key: String in scene_mappings:
 		push_path_to_data(scene_mappings[key])
@@ -323,15 +349,56 @@ func _push_path_to_data_internal(prop_name: String) -> void:
 
 
 func push_path_to_data(path: NodePath) -> void:
-	var value = Myth.get_node_path_value(self, path)
-	if value is Node:
-		value = get_path_to(value)
+	var value: Variant
+
+	if path.get_subname_count():
+		value = Myth.get_node_path_value(self, path)
+		## This is talking about a path to a value inside a node (we want to store the reference to the node).
+		if value is Node:
+			value = get_path_to(value)
+	else:
+		value = get_node_or_null(path)
+		## This is talking about a path to an actual node (we want to store the node's values).
+		if value is Node:
+			value = _get_node_data_dictionary(value)
+
 
 	var key = scene_mappings.find_key(path)
 	if key == null:
 		key = String(path.slice(1))
 
 	resource.data[key] = value
+
+
+func _get_node_data_dictionary(node: Node) -> Dictionary:
+	var result := {}
+	for prop in node.get_property_list():
+		if not _filter_node_prop(prop):
+			continue
+
+		var value = node.get(prop.name)
+
+		if value is Node:
+			value = node.get_path_to(value)
+
+		result[prop.name] = value
+	return result
+
+
+## Override this method to filter a property's usage. The default method filters for [PROPERTY_USAGE_STORAGE] and [PROPERTY_USAGE_SCRIPT_VARIABLE].
+func _filter_node_prop(prop: Dictionary) -> bool:
+	var USAGE := PROPERTY_USAGE_STORAGE | PROPERTY_USAGE_SCRIPT_VARIABLE
+	return prop.usage & USAGE == USAGE
+
+
+func _push_node_data_dictionary(node: Node, dict: Dictionary) -> void:
+	for prop_name: String in dict:
+		var value = dict[prop_name]
+
+		if value is NodePath:
+			value = node.get_node_or_null(value)
+
+		node.set(prop_name, value)
 
 
 func __data_changed__(value: Variant, key: String) -> void:
