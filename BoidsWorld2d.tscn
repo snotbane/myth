@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c2igbmr58end7"]
+
+[ext_resource type="Script" uid="uid://2ydvb8n75vmn" path="res://addons/myth/Boid/MultiBoid.gd" id="1_7dln3"]
+[ext_resource type="Script" uid="uid://bi8cnskwmy61v" path="res://addons/myth/Boid/MultiBoidInstance2D.gd" id="2_rinle"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_rinle"]
+size = Vector2(20, 5)
+
+[sub_resource type="MultiMesh" id="MultiMesh_14y4g"]
+use_custom_data = true
+instance_count = 10
+mesh = SubResource("QuadMesh_rinle")
+buffer = PackedFloat32Array(0.9956431, 0.09324653, 0, 322.3846, -0.09324653, 0.9956431, 0, 492.4565, 0.9956431, -0.09324653, 0, 1, -0.09991296, -0.9949962, 0, 689.4075, 0.9949962, -0.09991296, 0, 598.9764, -0.09991296, 0.9949962, 0, 1, -0.830257, -0.55738074, 0, 344.9085, 0.55738074, -0.830257, 0, 406.5064, -0.830257, 0.55738074, 0, 1, 0.5485648, -0.836108, 0, 511.88138, 0.836108, 0.5485648, 0, 463.58524, 0.5485648, 0.836108, 0, 1, -0.9815234, -0.19134213, 0, 796.83954, 0.19134213, -0.9815234, 0, 445.53604, -0.9815234, 0.19134213, 0, 1, -0.9091432, 0.41648364, 0, 752.108, -0.41648364, -0.9091432, 0, 34.91041, -0.9091432, -0.41648364, 0, 1, 0.99396706, 0.1096792, 0, 171.4114, -0.1096792, 0.99396706, 0, 202.88608, 0.99396706, -0.1096792, 0, 1, -0.78453314, -0.62008685, 0, 374.95563, 0.62008685, -0.78453314, 0, 533.5653, -0.78453314, 0.62008685, 0, 1, -0.15024528, -0.9886488, 0, 859.9531, 0.9886488, -0.15024528, 0, 68.46732, -0.15024528, 0.9886488, 0, 1, -0.9248998, -0.38021094, 0, 76.91849, 0.38021094, -0.9248998, 0, 639.99207, -0.9248998, 0.38021094, 0, 1)
+script = ExtResource("1_7dln3")
+base_speed = 2.0
+metadata/_custom_type_script = "uid://2ydvb8n75vmn"
+
+[node name="boids_world_2d" type="Node2D" unique_id=244288894]
+
+[node name="multiboid_instance_2d" type="MultiMeshInstance2D" parent="." unique_id=647611417]
+multimesh = SubResource("MultiMesh_14y4g")
+script = ExtResource("2_rinle")
+metadata/_custom_type_script = "uid://bi8cnskwmy61v"
