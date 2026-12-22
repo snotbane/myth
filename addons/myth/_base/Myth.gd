@@ -2,6 +2,8 @@
 class_name Myth
 extends Node
 
+const PHI := (1.0 + sqrt(5)) * 0.5
+
 const CURVE_DEFAULT := preload("res://addons/myth/_base/curve_default.tres")
 
 const AstralProjection := preload("res://addons/myth/AstralProjection/AstralProjection.gd")
