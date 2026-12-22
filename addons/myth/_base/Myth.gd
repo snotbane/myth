@@ -438,6 +438,7 @@ static func lcdi(a: int, b: int) -> int:
 	return absi(a * b) / gcdi(a, b)
 
 
+## Maps a [Vector2] to a [Vector3], where `(x, y)` -> `(x, y, _)`
 static func xy2_to_xy3(v: Vector2, z: float = 0.0) -> Vector3:
 	return Vector3(
 		v.x,
@@ -445,6 +446,8 @@ static func xy2_to_xy3(v: Vector2, z: float = 0.0) -> Vector3:
 		z,
 	)
 
+
+## Maps a [Vector2] to a [Vector3], where `(x, y)` -> `(y, x, _)`
 static func xy2_to_yx3(v: Vector2, z: float = 0.0) -> Vector3:
 	return Vector3(
 		v.y,
@@ -452,6 +455,8 @@ static func xy2_to_yx3(v: Vector2, z: float = 0.0) -> Vector3:
 		z,
 	)
 
+
+## Maps a [Vector2] to a [Vector3], where `(x, y)` -> `(x, _, y)`
 static func xy2_to_xz3(v: Vector2, y: float = 0.0) -> Vector3:
 	return Vector3(
 		v.x,
@@ -459,18 +464,24 @@ static func xy2_to_xz3(v: Vector2, y: float = 0.0) -> Vector3:
 		v.y,
 	)
 
+
+## Maps a [Vector3] to a [Vector2], where `(x, y, _)` -> `(x, y)`. [Vector3.z] is discarded.
 static func xy3_to_xy2(v: Vector3) -> Vector2:
 	return Vector2(
 		v.x,
 		v.y,
 	)
 
+
+## Maps a [Vector3] to a [Vector2], where `(x, y, _)` -> `(y, x)`. [Vector3.z] is discarded.
 static func yx3_to_xy2(v: Vector3) -> Vector2:
 	return Vector2(
 		v.y,
 		v.x,
 	)
 
+
+## Maps a [Vector3] to a [Vector2], where `(x, _, z)` -> `(x, z)`. [Vector3.y] is discarded.
 static func xz3_to_xy2(v: Vector3) -> Vector2:
 	return Vector2(
 		v.x,

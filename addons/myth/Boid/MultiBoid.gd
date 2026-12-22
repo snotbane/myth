@@ -17,12 +17,13 @@ var base_speed: float = 1.0:
 		homing = homing
 
 ## Defines speed range for each individual boid.
-@export_range(0.0, 100.0, 0.01, "or_greater")
+@export_range(0.0, 10.0, 0.01, "or_greater")
 var speed_variance: float = 0.0
 
 
 @export_storage
 var view_angle_radians: float = PI
+## Defines a fan angle around which the boid can sense neighbors. Neighbors outside this angle are not considered.
 @export_range(0.0, 360.0, 0.1)
 var view_angle: float = 180.0:
 	get: return rad_to_deg(view_angle_radians)
@@ -34,6 +35,24 @@ var view_range_squared: float = 1.0
 var view_range: float = 1.0:
 	get: return sqrt(view_range_squared)
 	set(value): view_range_squared = value * value
+
+
+@export_storage
+var vertical_angle_limit_radians: float = deg_to_rad(90.0)
+## 3D only. Defines the maximum vertical angle a boid wants to travel at. Smaller values are flatter, higher values are more hive-like.
+@export_range(0.0, 90.0, 0.1)
+var vertical_angle_limit: float = 90.0:
+	get: return rad_to_deg(vertical_angle_limit_radians)
+	set(value): vertical_angle_limit_radians = deg_to_rad(value)
+
+
+@export_storage
+var vertical_flatten_radians: float = deg_to_rad(10.0)
+## 3D only. Defines the strength at which we try to vertical_flatten out our velocity.
+@export_range(0.0, 100.0, 0.1)
+var vertical_flatten: float = 10.0:
+	get: return rad_to_deg(vertical_flatten_radians)
+	set(value): vertical_flatten_radians = deg_to_rad(value)
 
 
 @export_storage
@@ -60,11 +79,16 @@ var destroy_on_collide: bool = false
 
 @export_storage
 var home_radius_squared: float = 100.0
-## Defines the size of the home. If a boid is within this radius, it will not make any effort to move towards its home. Smaller values create a hive-like effect; larger values define a loose region for boids to return to if they go astray.
+## Defines the radius of the home (2D circle, 3D cylinder). If a boid is within this radius, it will not make any effort to move towards its home. Smaller values create a hive-like effect; larger values define a loose region for boids to return to if they go astray.
 @export
 var home_radius: float = 10.0:
 	get: return sqrt(home_radius_squared)
 	set(value): home_radius_squared = value * value
+
+
+## Defines the height of the home cylinder (only in 3D). If a boid is within this height, it will not make any effort to mot towards its home.
+@export
+var home_height: float = 10.0
 
 
 @export_storage
@@ -78,10 +102,10 @@ var homing: float = 10.0:
 
 
 @export_storage
-var repulsion_radians: float = deg_to_rad(10.0)
+var repulsion_radians: float = deg_to_rad(20.0)
 ## Repulsion strength, or how much each boid should avoid other nearby boids, in degrees per second. Lower values create tighter clumps of boids. Higher values make the boids more evenly distributed amongst each other (and chaotic).
 @export
-var repulsion: float = 10.0:
+var repulsion: float = 20.0:
 	set(value):
 		repulsion = value
 		repulsion_radians = deg_to_rad(value) * base_speed
@@ -98,13 +122,19 @@ var alignment: float = 30.0:
 
 
 @export_storage
-var cohesion_radians: float = deg_to_rad(50.0)
+var cohesion_radians: float = deg_to_rad(5.0)
 ## Cohesion strength, or how much each boid should move towards the center of its neighbors, in degrees per second. Lower values tend to make the boids form fewer groups (eventually forming a single group which circles itself forever). Higher values make the boids form more groups, and the groups are more chaotic.
 @export
-var cohesion: float = 50.0:
+var cohesion: float = 5.0:
 	set(value):
 		cohesion = value
 		cohesion_radians = deg_to_rad(value) * base_speed
+
+
+
+## In a boid simulation with no obstacles, boids have a tendency to form a smooth, regular loop. Obstacles break up this loop, but adding collision can be costly. This value is a cheaper alternative to maintaining a chaotic boid simulation.
+@export_range(0.0, 1.0, 0.001)
+var chaos: float = 0.0
 
 
 func get_instance_direction_2d(instance: int) -> Vector2:
@@ -114,3 +144,12 @@ func get_instance_direction_2d(instance: int) -> Vector2:
 
 func set_instance_direction_2d(instance: int, vector: Vector2) -> void:
 	set_instance_custom_data(instance, Color(vector.x, vector.y, 0.0, 1.0))
+
+
+func get_instance_direction(instance: int) -> Vector3:
+	var c := get_instance_custom_data(instance)
+	return Vector3(c.r, c.g, c.b)
+
+
+func set_instance_direction(instance: int, vector: Vector3) -> void:
+	set_instance_custom_data(instance, Color(vector.x, vector.y, vector.z, 1.0))
