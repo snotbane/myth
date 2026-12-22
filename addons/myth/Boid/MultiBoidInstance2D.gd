@@ -3,6 +3,14 @@
 class_name MultiBoidInstance2D
 extends MultiMeshInstance2D
 
+## Defines a collision mask which the boids will avoid. Setting this to any value other than 0 comes with a significant performance cost.
+@export_flags_2d_physics
+var collision_mask: int = 0
+
+## Defines a node which the boids will be attracted to.
+@export
+var hive: Node2D
+
 
 var position_cache: PackedVector2Array
 var motion_vectors: PackedVector2Array
