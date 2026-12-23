@@ -70,8 +70,29 @@ func _physics_process(delta: float) -> void:
 	collision_ray_query.hit_from_inside = multimesh.destroy_on_collide
 	var dss := get_world_2d().direct_space_state
 
-	for i in multimesh.instance_count:
-		collide_agent(i, dss, delta)
+	for idx in multimesh.instance_count:
+		collision_ray_query.from = position_cache[idx]
+		collision_ray_query.to = collision_ray_query.from + motion_vectors[idx] * multimesh.view_range
+
+		if not dss.intersect_ray_into(collision_ray_query, collision_ray_result):
+			continue
+
+		var distance_squared := collision_ray_query.from.distance_squared_to(collision_ray_result.position)
+		if distance_squared < multimesh.collision_radius_squared:
+			if multimesh.destroy_on_collide:
+				boid_collided.emit(idx, collision_ray_result)
+				motion_vectors[idx] = Vector2.ZERO
+				continue
+
+		var look_dot_right := motion_vectors[idx].rotated(PI * 0.5).dot(collision_ray_result.normal)
+		# var distance_fract := inverse_lerp(multimesh.view_range_squared, 0.0, distance_squared)
+
+		motion_vectors[idx] = motion_vectors[idx].rotated(
+			signf(look_dot_right)
+			* multimesh.collision_avoidance_radians
+			# * distance_fract
+			* delta
+		)
 
 
 
@@ -151,31 +172,6 @@ func _process(delta: float) -> void:
 
 		multimesh.set_instance_transform_2d(i, tform)
 
-
-func collide_agent(idx: int, dss: PhysicsDirectSpaceState2D, delta: float) -> void:
-	collision_ray_query.from = position_cache[idx]
-	collision_ray_query.to = collision_ray_query.from + motion_vectors[idx] * multimesh.view_range
-
-	if not dss.intersect_ray_into(collision_ray_query, collision_ray_result):
-		return
-
-	var distance_squared := collision_ray_query.from.distance_squared_to(collision_ray_result.position)
-	if distance_squared < multimesh.collision_radius_squared:
-		if multimesh.destroy_on_collide:
-			boid_collided.emit(idx, collision_ray_result)
-			print("Hit boid ", idx)
-			motion_vectors[idx] = Vector2.ZERO
-			return
-
-	var look_dot_right := motion_vectors[idx].rotated(PI * 0.5).dot(collision_ray_result.normal)
-	# var distance_fract := inverse_lerp(multimesh.view_range_squared, 0.0, distance_squared)
-
-	motion_vectors[idx] = motion_vectors[idx].rotated(
-		signf(look_dot_right)
-		* multimesh.collision_avoidance_radians
-		# * distance_fract
-		* delta
-	)
 
 
 func home_agent(idx: int, delta: float) -> void:

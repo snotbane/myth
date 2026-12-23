@@ -38,19 +38,19 @@ var view_range: float = 1.0:
 
 
 @export_storage
-var vertical_angle_limit_radians: float = deg_to_rad(90.0)
+var vertical_angle_limit_radians: float = deg_to_rad(15.0)
 ## 3D only. Defines the maximum vertical angle a boid wants to travel at. Smaller values are flatter, higher values are more hive-like.
 @export_range(0.0, 90.0, 0.1)
-var vertical_angle_limit: float = 90.0:
+var vertical_angle_limit: float = 15.0:
 	get: return rad_to_deg(vertical_angle_limit_radians)
 	set(value): vertical_angle_limit_radians = deg_to_rad(value)
 
 
 @export_storage
-var vertical_flatten_radians: float = deg_to_rad(10.0)
-## 3D only. Defines the strength at which we try to vertical_flatten out our velocity.
-@export_range(0.0, 100.0, 0.1)
-var vertical_flatten: float = 10.0:
+var vertical_flatten_radians: float = 0.0
+## 3D only. Defines the strength at which we try to flatten out our velocity. Lower values are more hive-like. Higher values are more bird-like.
+@export_range(0.0, 1.0, 0.001, "or_greater")
+var vertical_flatten: float = 0.0:
 	get: return rad_to_deg(vertical_flatten_radians)
 	set(value): vertical_flatten_radians = deg_to_rad(value)
 
@@ -132,7 +132,7 @@ var cohesion: float = 5.0:
 
 
 
-## In a boid simulation with no obstacles, boids have a tendency to form a smooth, regular loop. Obstacles break up this loop, but adding collision can be costly. This value is a cheaper alternative to maintaining a chaotic boid simulation.
+## Controls the percentage of "rogue" boids which do not follow the rules.  In a boid simulation with no obstacles, boids have a tendency to form a smooth, regular loop. Obstacles break up this loop, but adding collision can be costly. This value is a cheaper alternative to maintaining a chaotic boid simulation.
 @export_range(0.0, 1.0, 0.001)
 var chaos: float = 0.0
 
